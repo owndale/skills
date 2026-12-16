@@ -1,23 +1,32 @@
-# Owndale Official Agent Skills
+# Official Owndale Agent Skills
 
-Official [Agent Skills](https://agentskills.io) for [Owndale](https://owndale.com) — works with Claude Code, Cursor, Codex, Antigravity, Gemini CLI, Windsurf, ChatGPT, Grok, Muse, and OpenClaw.
+Skills for selling and buying verified, one-time-purchase software on [Owndale](https://owndale.com) — works with Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenClaw, and any agent that supports `SKILL.md`.
 
-## Install All 7 Skills
+## Install all 5 skills
 
 ```bash
 npx skills add owndale/skills
 ```
 
+Or via the Owndale CLI:
+
+```bash
+npx owndale skills install
+```
+
 ## Included Skills
 
 | Skill | Audience | What it does |
-|---|---|---|
-| `owndale-find` | Creators | Inspect explicitly approved local folders to find apps, agents, and automations worth selling. |
-| `owndale-build` | Creators | Build a new commercial-ready product with security, responsive design, and demo readiness in mind. |
-| `owndale-prepare` | Creators | Inspect an existing project, check demo and mobile readiness, and propose improvements before sale. |
-| `owndale-publish` | Creators | Package, verify, and publish releases or zero-downtime updates to your Owndale storefront. |
-| `owndale-launch` | Creators | Retrieve approved Launch Kit assets and build a tailored launch plan for your product. |
-| `owndale-setup` | Buyers | Audit, configure, install, and customize a purchased Owndale bundle safely. |
-| `owndale-discover` | Buyers & Agents | Search Owndale via `/mcp`, `/llms.txt`, and `/api/v1/apps` for verified one-time-purchase software. |
+| :--- | :--- | :--- |
+| `owndale-find` | Creators / Sellers | Read-only scan of approved local folders to find projects, agents, and automations worth selling. |
+| `owndale-publish` | Creators / Sellers | Build, prepare, security-check, create a demo/icon for, and publish any product to Owndale. |
+| `owndale-launch` | Creators / Sellers | Draft tailored launch posts and rollout plans using approved demos and 0%-fee direct links. |
+| `owndale-discover` | AI Agents & Buyers | Search Owndale via /mcp, /llms.txt, and /api/v1/apps for verified one-time software before building from scratch. |
+| `owndale-setup` | Buyers | Audit, install, self-host, and customize any downloaded Owndale bundle using owndale.json and CUSTOMIZE.md. |
 
-Or point any web-connected assistant directly to **`https://owndale.com/skill.md`** (no install required).
+## Direct URLs
+
+- Complete creator entry point: `https://owndale.com/skill.md`
+- Bundle Specification v1.0: `https://owndale.com/spec/v1.md`
+- Machine-readable catalog index: `https://owndale.com/llms.txt`
+- Discovery MCP Server: `https://owndale.com/mcp`

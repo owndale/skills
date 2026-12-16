@@ -1,10 +1,32 @@
 ---
 name: owndale-launch
-description: Plan promotion for a published Owndale product.
+description: Plan a launch and write tailored marketing posts for a published Owndale product using approved demos, Launch Kit assets, and 0%-platform-fee creator links. Use whenever a creator asks how to promote, announce, write X/LinkedIn/Reddit posts for, or get first buyers for their Owndale app or storefront.
 ---
 
-# owndale-launch
+# Owndale Launch Skill (`owndale-launch`)
 
-Read the authorized listing and use owndale_launch_kit with slugOrId. Only use approved assets from the correct version. Never share private review links. For Free or missing assets work from public listing facts and creator-owned materials. Identify likely buyers and relevant channels. Draft tailored LinkedIn, X and community posts. Use gameplay for players and real task results for professionals. Suggest a two-week schedule covering introduction, demonstration, education, permitted communities and review of actual visits and purchases. Avoid invented claims. Get separate explicit approval for each external communication.
+Help a creator turn a published Owndale product into real traffic and sales using verified product facts, approved media assets, and their **0%-platform-fee direct links**.
 
-Check the actual launchKit.assets and mobileIssue. Use only available files. Never call a desktop recording a mobile demo. Explain missing mobile video and offer a new recording after corrections. Do not block publication.
+## Key Owndale Distribution Advantage
+- **Keep 100% of listed price:** Buyers cover checkout fees — and when buyers arrive through the creator's **direct storefront link** (`https://owndale.com/@<handle>`) or the app's **0%-fee share link** (`https://owndale.com/apps/<slug>?ref=<creator_referral_code>`, copied from Creator Hub → `My Apps`), Owndale waives its 10% platform fee automatically (card processing still applies).
+- **Never guess a `?ref=` code:** Always use the creator's real storefront link (`/@<handle>`) or the exact opaque `?ref=r_...` app share link from Creator Hub / `owndale_launch_kit`.
+
+## Step 1 — Gather Verified Facts & Approved Assets
+- **With MCP connected:** Call `owndale_launch_kit` (and `owndale_status`) with `slugOrId`, and `owndale_download_asset` if the creator wants local copies of approved videos/covers.
+- **Without MCP (fallback):** Read the public product markdown at `https://owndale.com/apps/<slug>.md` and ask the creator for their storefront URL / Creator Hub share link and any approved videos or screenshots.
+- **Asset hygiene:** Only use **approved** public assets from the live version. Never share private review links, never present a desktop video as a mobile demo, and if a mobile video is missing or flagged in `mobileIssue`, explain why honestly and offer to help fix mobile layout and re-record.
+
+## Step 2 — Choose 2 Specific Audiences & Channels
+Ground every recommendation in what the product actually does (never invent testimonials, user counts, or performance metrics):
+- Identify **2 concrete buyer personas** who feel the problem weekly (e.g. freelancers writing proposals, agency owners reconciling receipts, Claude/Cursor power users, indie gamers).
+- Pick **2 matching channels** (e.g. X, LinkedIn, a relevant subreddit/Discord/Slack community, YouTube Shorts/Reels, or a niche newsletter) and note community self-promotion rules where applicable.
+
+## Step 3 — Draft Ready-to-Post Launch Materials
+Produce concise, non-hype drafts tailored to each channel (lead with the visible problem → transformation → one-time price + full source ownership → 0%-fee link):
+1. **X / Twitter launch post** (hook + 2-sentence outcome + short demo video attachment note + direct link).
+2. **LinkedIn post** (business problem solved, subscription replaced, transparent one-time price, direct link).
+3. **Community / Reddit value post** (story of why the creator built it, what it does, honest limitations, link only where rules allow).
+4. **Optional 2-week rollout plan** (Day 1: Launch & demo · Day 4: Behind-the-scenes / how it works · Day 8: Specific use-case walkthrough · Day 12: Review actual visits/sales and refine headline or demo).
+
+## Step 4 — Approval Before Any External Action
+Present all drafts for the creator to review, edit, and copy. **Never publish posts or send buyer release emails without separate, explicit creator approval.**

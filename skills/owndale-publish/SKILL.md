@@ -9,8 +9,13 @@ Help a creator **build**, **prepare**, **verify**, and **publish** a personal ap
 
 Full manifest schema and demo specification reference: `https://owndale.com/spec/v1.md`.
 
-## Step 0 — Pick the Right Mode
-Infer the creator's starting point and preserve their product's natural visual identity (never force a dashboard onto a game, creative tool, or utility):
+## Step 0 — Check Your Environment & Pick the Right Mode
+First check what your environment can do so you never push technical commands onto a non-technical creator:
+- **Skill retrieval fallback:** If `https://owndale.com/skill.md` is blocked, fetch `https://github.com/owndale/skills` or run `npx owndale skills install`.
+- **Path A — CLI / MCP + Network (Antigravity, Cursor, Claude Code, Codex, ChatGPT Work):** Use `npx owndale` end-to-end (`inspect` → `init` → `demo record/render` → `check` → `connect` → `publish` → `status`).
+- **Path B — Sandboxed Web Chat (ChatGPT Chat, Claude Web, Gemini — can create files, no outbound network):** **Never tell a non-technical creator to open Terminal.** If their project is on their computer, direct them to `https://owndale.com/prepare` (100% local in-browser sanitizer that strips `.env`/secrets/`node_modules`) to create a safe ZIP and attach it here. Prepare the complete release `.zip` offline using the inline `owndale.json` schema and checklist below (with all media inside `demo/assets/`), then direct them to preview & publish it at `https://owndale.com/publish`.
+
+Next, infer the creator's starting point and preserve their product's natural visual identity (never force a dashboard onto a game, creative tool, or utility):
 - **Build:** Agree on the target buyer, recurring task, and smallest complete first release. Plan a clean first screen, responsive layout, stable DOM `id`s for key controls, synthetic demo data, and clear reset behavior as you build.
 - **Prepare:** Inspect the existing project first (`npx owndale inspect` or `owndale_inspect`). Explain specific blockers vs. optional polish and ask before changing any existing product files. Build releases in a separate output directory — never overwrite or break the original project.
 - **Publish:** For updates, inspect the live listing (`owndale_products` / `npx owndale status <slug>`), preserve the existing `slug`, increment the semver `version`, preserve approved assets unless replacing them, and include release notes.
@@ -33,6 +38,33 @@ Ensure the release folder contains:
   - **Product `name`:** Crisp 2–4 words (**<= 32 characters**, no long subtitle dashes) so it fits cleanly on cards and social previews.
   - **Human vs. Agent Copy Rule:** Write `tagline` (<= 110 chars), `description`, and `README.md` in plain, outcome-focused English for everyday buyers (lead with the problem solved and time/money saved — never tech-stack jargon). Put architecture maps, env vars, and technical setup inside `CUSTOMIZE.md` and `SETUP_WITH_AI.md`.
   - **Open-Source Attribution Rule:** If packaging a third-party permissive open-source project (MIT, Apache-2.0, BSD, ISC), set `priceCents: 0`, preserve the original `LICENSE` file verbatim, set `upstreamRepoUrl` in `owndale.json`, and clearly credit the original author in `description` and `README.md`.
+  - **Minimal Valid `owndale.json` (for offline / sandboxed ZIP prep):**
+    ```json
+    {
+      "schemaVersion": "1.0",
+      "slug": "my-app-slug",
+      "name": "My App Name",
+      "version": "1.0.0",
+      "tagline": "Short outcome-focused one-liner (<= 110 chars).",
+      "description": "Plain-English description of what it solves and what's included.",
+      "tier": "tier1_web",
+      "subtype": "static_web",
+      "category": "productivity",
+      "priceCents": 0,
+      "license": "MIT",
+      "upstreamRepoUrl": "https://github.com/owner/repo",
+      "compatibleAgents": ["claude-code", "cursor", "codex", "chatgpt"],
+      "permissions": { "network": "none", "allowedHosts": [], "requiresApiKey": false, "apiKeyProviders": [] },
+      "icon": "demo/assets/icon.png",
+      "media": {
+        "cover": "demo/assets/cover.png",
+        "screenshots": [{ "path": "demo/assets/screen-1.png", "caption": "Short caption" }],
+        "video": "demo/assets/demo.mp4",
+        "socialVideo": "demo/assets/social.mp4"
+      }
+    }
+    ```
+    *(Omit `upstreamRepoUrl` for original paid/free products; set `category: "games"` for games; set `permissions.network: "declared_hosts"` + `allowedHosts` when calling APIs.)*
 - **`README.md`** — Plain-English overview + 2-minute quickstart.
 - **`CUSTOMIZE.md`** — Architecture map + 3 copy-paste customization prompts for Claude, Cursor, Codex, or ChatGPT.
 - **`SETUP_WITH_AI.md`** *(Tier 4 only)* — Step-by-step AI deployment & self-hosting guide.
@@ -58,7 +90,8 @@ All product demos, covers, and screenshots are created **locally on the creator'
   - Intro `3.5s` so title + tagline are readable without pausing; outro `2.5s`.
   - Keep video captions short (**4–8 words**) and large (**>= 34px bold at 1080p**) so they remain effortlessly readable inside a ~640px inline listing player without going full-screen.
   - Interactive apps should prefer a live cursor walkthrough (12–22s) with subtle mute-safe SFX (on by default in `owndale demo render`) over a static slideshow.
-  - `cover.png` must show an **unzoomed, fully populated "aha" state** (never the intro card or an empty screen).
+  - `cover.png` must show an **unzoomed, fully populated "aha" state** (never the intro card, an empty screen, or a byte-for-byte duplicate of any `screen-*.png`).
+  - **Fill the frame cleanly:** Keep the app UI or game board large and centered inside 1920×1080 and 1080×1920 frames — avoid excessive empty margins around narrow boards or modals.
   - Frame every `media.screenshots` image with `npx owndale demo frame-screenshots <dir>` so the entire listing gallery matches `cover.png` (filenames containing `dark` automatically receive dark chrome).
 - **Mandatory Visual Self-Inspection Gate (Before Showing the Creator):**
   After rendering `cover.png`, `screen-*.png`, `demo.mp4`, and `social.mp4`, **visually inspect** `cover.png`, every screenshot, and the returned `previewFrames` (mid-walkthrough frames of `demo.mp4` and `social.mp4`) using your image-reading tool. Check for:
@@ -90,7 +123,7 @@ Before submitting, verify both safety and accuracy:
 1. **Connect account (no secrets in chat):** Use `npx owndale connect` (browser-approved pairing) or an already configured `OWNDALE_TOKEN` environment variable. Never ask the creator to paste tokens or passwords into chat.
 2. **Publish:** Run `npx owndale publish` (or call MCP tool `owndale_publish`). Both automatically wait for Stage 2 verification (security, build, AI Red-Team, Claim-vs-Code QA, and Vision media audit).
    - If Stage 2 returns failures in `nextSteps`, `findings`, or `qaReport`, fix them in the release bundle and republish (up to 3 retries) until `status === "published"`.
-   - If direct upload is unavailable, create a clean, check-passing ZIP and direct the creator to upload it in Creator Hub (`https://owndale.com/sell`).
+   - If direct upload is unavailable (e.g. sandboxed web chat), hand the creator the complete release `.zip` (containing `owndale.json`, `README.md`, `CUSTOMIZE.md`, `demo/assets/icon.png`, and all declared media) and direct them to preview & publish it at `https://owndale.com/publish`.
 3. **Confirm status:** Run `npx owndale status <slug> --json` and only announce publication once status confirms it.
 
 ## Step 6 — Hand Off to Launch

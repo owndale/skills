@@ -26,35 +26,50 @@ Pick the narrowest tier that fits the product:
 5. **`tier5_desktop` (Desktop Source Projects):** Use `subtype: "desktop_source"` and include `INSTALL.md` with supported OS platforms, prerequisites, and local build steps. Exclude compiled installers/binaries.
 - **Games:** Set `category: "games"` and choose the tier matching the runtime (`tier1_web` for browser games, `tier5_desktop` for desktop source).
 
-## Step 2 — Prepare Required Files, Buyer Copy & Icon
+## Step 2 — Prepare Required Files, Buyer Copy, Attribution & Icon
 Ensure the release folder contains:
 - **`owndale.json`** (run `npx owndale init` or `npx owndale init --tier tier4_fullstack` to scaffold).
   - **Prices (cents):** `0` (Free), `500` ($5), `900` ($9), `1900` ($19), `2900` ($29), `4900` ($49), `7900` ($79), `14900` ($149). Free plan supports up to 25 active apps (up to 5 paid); Owndale Pro supports up to 50 active apps (free or paid).
   - **Product `name`:** Crisp 2–4 words (**<= 32 characters**, no long subtitle dashes) so it fits cleanly on cards and social previews.
   - **Human vs. Agent Copy Rule:** Write `tagline` (<= 110 chars), `description`, and `README.md` in plain, outcome-focused English for everyday buyers (lead with the problem solved and time/money saved — never tech-stack jargon). Put architecture maps, env vars, and technical setup inside `CUSTOMIZE.md` and `SETUP_WITH_AI.md`.
+  - **Open-Source Attribution Rule:** If packaging a third-party permissive open-source project (MIT, Apache-2.0, BSD, ISC), set `priceCents: 0`, preserve the original `LICENSE` file verbatim, set `upstreamRepoUrl` in `owndale.json`, and clearly credit the original author in `description` and `README.md`.
 - **`README.md`** — Plain-English overview + 2-minute quickstart.
 - **`CUSTOMIZE.md`** — Architecture map + 3 copy-paste customization prompts for Claude, Cursor, Codex, or ChatGPT.
 - **`SETUP_WITH_AI.md`** *(Tier 4 only)* — Step-by-step AI deployment & self-hosting guide.
 - **Product Icon (Required, Free & Pro):** Every listing must include a square PNG or WebP icon (1024×1024 recommended, 512–4096 px, <= 5 MB) at `demo/assets/icon.png` (or `.webp`) and declare `"icon": "demo/assets/icon.png"` in `owndale.json`. Reuse a suitable icon if one already exists. Otherwise, if you can generate images, create original square artwork: one recognizable symbol on a distinctive full-bleed background, no text, no baked-in rounded corners; check legibility at 32 pixels and 48 pixels with rounded corners. Optional style references: `/play/roamly.svg`, `/play/invoice.svg`, `/play/inbox.svg` — Do not copy the artwork. If image generation is unavailable, ask the creator to supply a square PNG or WebP icon. Show the icon to the creator for approval before publishing.
 
-## Step 3 — Demo Media, Local Rendering & Mobile Readiness
-- **Design a real, product-specific demo:** Show the core value with synthetic public data (never fake execution or expose real credentials). Examples: play, score, and progression for an arcade game; entering expenses to update a budget chart; input → finished PDF/calculation for a business tool; before/after for a creative app or Chrome extension; real terminal output for a CLI/MCP tool; trigger → result for an agent or workflow; for a new format, infer the equivalent task from its users.
-- **Hybrid Creator Media (`media` in `owndale.json`):**
-  - **Free plan:** Include `media.cover` (`demo/assets/cover.png`, 16:9 recommended, <= 5 MB) and up to 5 `media.screenshots` (`[{ "path": "demo/assets/screen-1.png", "caption": "..." }]`).
-  - **Pro plan:** Include `media.cover`, `media.screenshots`, and optionally a creator-prepared `media.video` (`demo/assets/demo.mp4`, <= 15 MB, <= 60s) + optional 9:16 `media.socialVideo` (`demo/assets/social.mp4`). Owndale extracts media to R2, strips promo videos from the buyer's source `.zip`, runs a Gemini Vision authenticity & secret-leak check, and skips redundant server capture when `media.video` is supplied.
-  - **Tier-specific local capture recipes:**
-    - *Tier 1 (Web) & Tier 4 (Full-Stack):* Capture real screenshots or a short clip locally via Playwright, or declare `demo.version: 2` (1–12 declarative steps using stable DOM `id`s) for Owndale Pro auto-capture.
-    - *Tier 2 (Extensions, Workflows & Agent Blueprints):* Capture real before/after browser screenshots, workflow execution screens, or trigger → output frames.
-    - *Tier 3 (CLI & MCP):* Record real terminal execution with **VHS** (`.tape` → `.mp4`) or crisp terminal screenshots.
-    - *Tier 5 (Desktop Source):* Capture real screenshots or a short screen recording on the target OS.
-  - **One-command studio polish (Pro):** Run `npx owndale demo render <release-dir> --input raw.mp4` (or `--screens s1.png,s2.png`) to wrap real footage in Owndale's clean Remotion template (with automatic FFmpeg fallback) inside a temporary folder outside the release directory. Show the rendered cover/video to the creator for approval before publishing.
-- **Check demo readiness:** Run `npx owndale demo check` and `npx owndale demo validate` (for `demo.version: 2` web plans).
-- **Mobile responsiveness (web apps):** Ensure responsive viewport, touch-friendly controls, and no horizontal overflow at phone/tablet/desktop sizes (390×844, 768×1024, 1440×900). If phone navigation differs from desktop, provide `demo.mobileSteps`. Report actual test results honestly (`Passed`, `Needs attention`, `Not tested`, or `Not applicable`); mobile polish never blocks publication.
+## Step 3 — Studio-Quality Local Demo Media & Visual Self-Inspection
+All product demos, covers, and screenshots are created **locally on the creator's machine** and uploaded via `media` in `owndale.json`. Owndale extracts media to R2, strips promo videos from the buyer's source `.zip`, and verifies authenticity and zero leaked secrets via Vision QA.
+
+- **Plan Limits (`media` in `owndale.json`):**
+  - **Free plan:** Include `media.cover` (`demo/assets/cover.png`, 16:9 1920×1080, <= 5 MB) and up to 5 `media.screenshots` (`[{ "path": "demo/assets/screen-1.png", "caption": "..." }]`).
+  - **Pro plan:** Include `media.cover`, `media.screenshots`, `media.video` (`demo/assets/demo.mp4`, 16:9 1080p, <= 15 MB, <= 60s), and optional native portrait 9:16 `media.socialVideo` (`demo/assets/social.mp4`, 1080×1920).
+- **Show, Don't Just Tell:** Design a real, product-specific demo using synthetic public data (never fake execution or expose real credentials). Surface the product's core differentiator visually (e.g. live URL-hash address bar in browser chrome, visible copy-link toast, dark-mode showcase frame, play/score/progression for an arcade game, entering expenses to update a budget chart, input → finished PDF for a business tool, before/after for a Chrome extension or creative tool, real terminal output for a CLI/MCP tool, trigger → result for an agent or workflow; for a new format, infer the equivalent task from its users).
+- **Evergreen Video Rule (No Price / License in Video):** Keep videos focused purely on the product — **icon, title, short tagline/description** intro (3.5s) → live studio demo → **icon, title, and "Available on Owndale"** outro (2.5s). **Never bake price, "Free", or "Open-Source" into the video** (those live on the listing page and may change).
+- **Native Portrait Rule (9:16 `social.mp4`):** For responsive web apps, **never crop a 16:9 desktop recording into 9:16**. Record natively at a portrait viewport (`viewport === recordVideo.size`, e.g., `npx owndale demo record --social` or `owndale_demo_record({ social: true })`) so text wraps cleanly and the cursor stays 100% in frame.
+- **Per-Tier Studio Capture & Render Recipes:**
+  - *Tier 1 (Web Apps & Games) & Tier 4 (Full-Stack):* Run `npx owndale demo record <dir> --social --dark` (or MCP `owndale_demo_record`) to capture a tactile-cursor desktop walkthrough, `timeline.json` (live URL changes + timestamps), native portrait clip, and dark-mode shot. Then run `npx owndale demo render <dir> --input <raw> --social-input <raw-social> --timeline <timeline.json> --frame-screenshots` (`--chrome browser` for web/full-stack, `--chrome none` for canvas games).
+  - *Tier 2 (Chrome Extensions, Workflows & AI Agent Blueprints):* Capture real before/after extension screens (`--chrome browser`), n8n/Dify/Make workflow runs (`--chrome window`), or trigger → output agent sessions (`--chrome window`), then polish with `npx owndale demo render` + `npx owndale demo frame-screenshots`.
+  - *Tier 3 (CLI & MCP Tools):* Record real terminal execution with **VHS** (`.tape` → `.mp4`) or crisp terminal screenshots, then wrap with `npx owndale demo render <dir> --chrome terminal --frame-screenshots`.
+  - *Tier 5 (Desktop Source):* Capture real screenshots or a short screen recording on the target OS, then wrap with `npx owndale demo render <dir> --chrome window --frame-screenshots`.
+- **Timing & Visual Consistency Standards:**
+  - Intro `3.5s` so title + tagline are readable without pausing; outro `2.5s`.
+  - Interactive apps should prefer a live cursor walkthrough (12–22s) with subtle mute-safe SFX (on by default in `owndale demo render`) over a static slideshow.
+  - `cover.png` must show an **unzoomed, fully populated "aha" state** (never the intro card or an empty screen).
+  - Frame every `media.screenshots` image with `npx owndale demo frame-screenshots <dir>` so the entire listing gallery matches `cover.png` (filenames containing `dark` automatically receive dark chrome).
+- **Mandatory Visual Self-Inspection Gate (Before Showing the Creator):**
+  After rendering `cover.png`, `screen-*.png`, `demo.mp4`, and `social.mp4`, **visually inspect** `cover.png`, every screenshot, and the returned `previewFrames` (mid-walkthrough frames of `demo.mp4` and `social.mp4`) using your image-reading tool. Check for:
+  1. Clipped text, headings, toasts, or floating buttons
+  2. Unexpected gray/letterbox borders or aspect-ratio mismatch
+  3. Missing or off-frame cursor in portrait `social.mp4`
+  4. Unreadable intro timing or blank cover frame
+  Fix every defect before presenting the media to the creator for approval.
+- **Mobile responsiveness (web apps):** Ensure responsive viewport, touch-friendly controls, and no horizontal overflow at phone/tablet/desktop sizes (390×844, 768×1024, 1440×900). Report actual test results honestly (`Passed`, `Needs attention`, `Not tested`, or `Not applicable`); mobile polish never blocks publication.
 
 ## Step 4 — Security, Claim-vs-Code Self-Check & Creator Approval
 Before submitting, verify both safety and accuracy:
 1. **Claim-vs-Code Check:** Confirm every feature promised in `tagline`, `description`, and `README.md` is actually implemented (no dead buttons, TODO stubs, or fake outputs).
-2. **Hygiene:** Strip `.env*`, private keys (`.pem`, `.key`), `node_modules/`, `.next/`, `.venv/`, `__pycache__/`, and compiled binaries (`.exe`, `.dmg`, `.so`, `.dylib`).
+2. **Hygiene:** Strip `.env*`, private keys (`.pem`, `.key`), `node_modules/`, `.next/`, `.venv/`, `__pycache__/`, and compiled binaries (`.exe`, `.dmg`, `.so`, `.dylib`). Keep raw unrendered recordings outside the release folder (`~/.cache/owndale/recordings/`).
 3. **Permissions & Containers:** Declare all outbound API hostnames in `permissions.allowedHosts` (or `"network": "none"`). Never use `privileged: true`, `network_mode: host`, `/var/run/docker.sock`, or `curl | sh`.
 4. **Run pre-flight checks:**
    ```bash
@@ -65,17 +80,16 @@ Before submitting, verify both safety and accuracy:
    - Included files & bundle size
    - Draft listing (`name`, `tagline`, `description`, declared permissions, any third-party API/infra costs)
    - Proposed one-time price (remember: creator keeps 100%)
-   - Icon & demo plan summary
+   - Approved icon, `cover.png`, studio screenshots, and demo video(s)
    **Wait for explicit approval before publishing.**
 
 ## Step 5 — Connect, Publish & Auto-Fix Loop
 1. **Connect account (no secrets in chat):** Use `npx owndale connect` (browser-approved pairing) or an already configured `OWNDALE_TOKEN` environment variable. Never ask the creator to paste tokens or passwords into chat.
-2. **Publish:** Run `npx owndale publish` (or call MCP tool `owndale_publish`). Both automatically wait for Stage 2 verification (security, build, and AI Claim-vs-Code QA).
+2. **Publish:** Run `npx owndale publish` (or call MCP tool `owndale_publish`). Both automatically wait for Stage 2 verification (security, build, AI Red-Team, Claim-vs-Code QA, and Vision media audit).
    - If Stage 2 returns failures in `nextSteps`, `findings`, or `qaReport`, fix them in the release bundle and republish (up to 3 retries) until `status === "published"`.
    - If direct upload is unavailable, create a clean, check-passing ZIP and direct the creator to upload it in Creator Hub (`https://owndale.com/sell`).
 3. **Confirm status:** Run `npx owndale status <slug> --json` and only announce publication once status confirms it.
 
-## Step 6 — Review Media & Hand Off to Launch
-- Remind the creator to review and approve any generated product demo in **Creator Hub** (`https://owndale.com/sell`) before it appears publicly.
-- Share their 0%-platform-fee storefront link (`https://owndale.com/@<handle>`) and note they can copy their **0%-fee direct app share link** from Creator Hub → `My Apps`.
+## Step 6 — Hand Off to Launch
+- Share the live product URL (`https://owndale.com/apps/<slug>`) and their 0%-platform-fee storefront link (`https://owndale.com/@<handle>`), and note they can copy their **0%-fee direct app share link** from Creator Hub → `My Apps`.
 - Offer to switch to **`owndale-launch`** (`https://owndale.com/skills/owndale-launch/SKILL.md`) to draft launch posts and a promotion plan.

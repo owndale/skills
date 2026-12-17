@@ -41,9 +41,11 @@ Ensure the release folder contains:
 ## Step 3 — Studio-Quality Local Demo Media & Visual Self-Inspection
 All product demos, covers, and screenshots are created **locally on the creator's machine** and uploaded via `media` in `owndale.json`. Owndale extracts media to R2, strips promo videos from the buyer's source `.zip`, and verifies authenticity and zero leaked secrets via Vision QA.
 
-- **Plan Limits (`media` in `owndale.json`):**
-  - **Free plan:** Include `media.cover` (`demo/assets/cover.png`, 16:9 1920×1080, <= 5 MB) and up to 5 `media.screenshots` (`[{ "path": "demo/assets/screen-1.png", "caption": "..." }]`).
-  - **Pro plan:** Include `media.cover`, `media.screenshots`, `media.video` (`demo/assets/demo.mp4`, 16:9 1080p, <= 15 MB, <= 60s), and optional native portrait 9:16 `media.socialVideo` (`demo/assets/social.mp4`, 1080×1920).
+- **Included on Both Free & Pro Plans (`media` in `owndale.json`):**
+  - `media.cover` (`demo/assets/cover.png`, 16:9 1920×1080, <= 5 MB)
+  - Up to 5 `media.screenshots` (`[{ "path": "demo/assets/screen-1.png", "caption": "..." }]`)
+  - `media.video` (`demo/assets/demo.mp4`, 16:9 1080p, <= 15 MB, <= 60s)
+  - Optional native portrait 9:16 `media.socialVideo` (`demo/assets/social.mp4`, 1080×1920) — automatically powers the Creator Launch Kit in Edit & Badge.
 - **Show, Don't Just Tell:** Design a real, product-specific demo using synthetic public data (never fake execution or expose real credentials). Surface the product's core differentiator visually (e.g. live URL-hash address bar in browser chrome, visible copy-link toast, dark-mode showcase frame, play/score/progression for an arcade game, entering expenses to update a budget chart, input → finished PDF for a business tool, before/after for a Chrome extension or creative tool, real terminal output for a CLI/MCP tool, trigger → result for an agent or workflow; for a new format, infer the equivalent task from its users).
 - **Evergreen Video Rule (No Price / License in Video):** Keep videos focused purely on the product — **icon, title, short tagline/description** intro (3.5s) → live studio demo → **icon, title, and "Available on Owndale"** outro (2.5s). **Never bake price, "Free", or "Open-Source" into the video** (those live on the listing page and may change).
 - **Native Portrait Rule (9:16 `social.mp4`):** For responsive web apps, **never crop a 16:9 desktop recording into 9:16**. Record natively at a portrait viewport (`viewport === recordVideo.size`, e.g., `npx owndale demo record --social` or `owndale_demo_record({ social: true })`) so text wraps cleanly and the cursor stays 100% in frame.
@@ -54,6 +56,7 @@ All product demos, covers, and screenshots are created **locally on the creator'
   - *Tier 5 (Desktop Source):* Capture real screenshots or a short screen recording on the target OS, then wrap with `npx owndale demo render <dir> --chrome window --frame-screenshots`.
 - **Timing & Visual Consistency Standards:**
   - Intro `3.5s` so title + tagline are readable without pausing; outro `2.5s`.
+  - Keep video captions short (**4–8 words**) and large (**>= 34px bold at 1080p**) so they remain effortlessly readable inside a ~640px inline listing player without going full-screen.
   - Interactive apps should prefer a live cursor walkthrough (12–22s) with subtle mute-safe SFX (on by default in `owndale demo render`) over a static slideshow.
   - `cover.png` must show an **unzoomed, fully populated "aha" state** (never the intro card or an empty screen).
   - Frame every `media.screenshots` image with `npx owndale demo frame-screenshots <dir>` so the entire listing gallery matches `cover.png` (filenames containing `dark` automatically receive dark chrome).
@@ -62,7 +65,7 @@ All product demos, covers, and screenshots are created **locally on the creator'
   1. Clipped text, headings, toasts, or floating buttons
   2. Unexpected gray/letterbox borders or aspect-ratio mismatch
   3. Missing or off-frame cursor in portrait `social.mp4`
-  4. Unreadable intro timing or blank cover frame
+  4. Unreadable intro timing, tiny captions (must be legible even at small inline player size), or blank cover frame
   Fix every defect before presenting the media to the creator for approval.
 - **Mobile responsiveness (web apps):** Ensure responsive viewport, touch-friendly controls, and no horizontal overflow at phone/tablet/desktop sizes (390×844, 768×1024, 1440×900). Report actual test results honestly (`Passed`, `Needs attention`, `Not tested`, or `Not applicable`); mobile polish never blocks publication.
 

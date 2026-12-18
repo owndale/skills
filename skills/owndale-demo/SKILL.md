@@ -1,45 +1,40 @@
 ---
 name: owndale-demo
-version: 0.1.0
+version: 0.2.0
 updated: 2026-12-18
-description: Storyboard, record, render, and visually QA studio-grade product demo videos (16:9 + native 9:16), covers, and framed screenshots for Owndale listings. Use whenever creating or upgrading demo media for any Owndale product.
+description: Storyboard, capture, render, and visually QA distinctive, high-craft product demo videos (16:9 + native 9:16), covers, and screenshots for Owndale listings. Use whenever creating or upgrading demo media for any Owndale product.
 ---
 
 # Owndale Product Demo Skill (`owndale-demo`)
 
-Create crisp, Screen-Studio-grade product demos (`demo.mp4`, native portrait `social.mp4`, `cover.png`, and framed `screen-*.png`) locally on the creator's machine so every Owndale listing looks polished, authentic, and conversion-ready.
+Create crisp, authentic product demos (`demo.mp4`, native portrait `social.mp4`, `cover.png`, and `screen-*.png`) locally on the creator's machine so every Owndale listing looks polished, distinctive, and conversion-ready.
 
-## Step 1 — Write a 4-Beat Storyboard First (Before Recording)
-Never hit record and click randomly. Plan a tight **16–24 second** main walkthrough (plus `3.5s` intro and `2.5s` outro = ~22–30s total) broken into 4 clear beats:
-1. **Beat 1 (0–4s) — Populated "Aha" State:** Open directly on a realistic, populated workspace (never an empty state, login wall, or blank canvas).
-2. **Beat 2 (4–10s) — Core User Action:** Perform the primary task with smooth cursor travel and human-paced typing (35–55 ms/char).
-3. **Beat 3 (10–16s) — Signature Differentiator:** Showcase what makes the product special (live URL-hash sync, instant chart/PDF output, keyboard shortcut HUD like `⌘K`, dark-mode toggle, game combo/score jump, before/after extension result, or real CLI/MCP output).
-4. **Beat 4 (16–22s) — Payoff Hold:** Let the finished result breathe for **1.0–1.4 seconds** before ending so the viewer's eye registers the outcome.
+**Core principle — High quality floor, wide creative personality:**
+Every product, audience, and storefront is different. Avoid cookie-cutter demos that all look and sound identical. Match the pacing, visual palette, framing, and sound design to the product itself while holding strictly to the quality standards below.
 
-**Caption & Copy Discipline:**
-- Write **4–8 word** outcome-focused captions (e.g. `"Add expenses and watch totals update"`, `"Share live state with one link"`).
+## Step 1 — Plan a Tight Storyboard First (Before Recording)
+Never hit record and click randomly. Plan a crisp **15–28 second** walkthrough tailored to the product's pace:
+- **Hook / Opening:** Start directly in a realistic, populated "aha" state (cold open into action or a brief 1–2.5s title card — never an empty canvas or login wall).
+- **Core Action:** Demonstrate the primary user task with natural pacing and smooth cursor/input movement (35–55 ms/char when typing).
+- **Signature Moment:** Highlight what makes this product special (live URL-hash sync, instant PDF/chart output, keyboard shortcuts, game combos & score jumps, dark mode, before/after extension result, or real CLI/MCP output).
+- **Payoff Hold & Close:** Let the finished result breathe for **1.0–1.4 seconds**, then close cleanly (if using an outro card, include the product URL `owndale.com/apps/<slug>` or creator handle).
+
+**Copy & Evergreen Discipline:**
+- Keep captions short (**4–8 words**) and outcome-focused — or keep captions minimal when the UI already speaks for itself.
 - **Evergreen Video Rule:** Never bake price, "Free", or "Open-Source" into the intro, captions, or outro — those live on the listing page and may change.
 
-## Step 2 — Seed Realistic Synthetic Data (Zero Placeholders)
-- Never type `"test123"`, `"asdf"`, `"foo"`, or `"Lorem ipsum"`. Use realistic, domain-authentic sample data (e.g. realistic project names, budgets, itineraries, code diffs, or notes) with **zero real credentials, API keys, or personal data**.
+## Step 2 — Seed Realistic, Domain-Authentic Data (Zero Placeholders)
+- Never type `"test123"`, `"asdf"`, `"foo"`, or `"Lorem ipsum"`, and avoid recycled generic placeholders when real domain scenarios fit better.
+- Use **zero real credentials, API keys, or personal data**.
 - For AI apps demonstrated without live API keys, use a deterministic local mock provider and **clearly label simulated replies** in the UI or caption.
 
-## Step 3 — Record Natively with Timed Steps & Bounding Boxes
-Use `npx owndale demo record <dir> --social --dark` (or MCP `owndale_demo_record`) with explicit steps in `owndale.json` (`demo.steps`) or a Playwright journey script that emits `timeline.json`:
-- **Supported step actions:** `click`, `type`, `fill`, `select`, `press`, `drag`, `waitFor`, `wait`.
-- **Pacing rules:** Pause ~0.4–0.6s after key clicks and **0.9–1.2s** after major visual results so animations settle cleanly.
-- **Target-focused camera:** Each `click` and `type` event records normalized `x`, `y`, and element `box: { x, y, w, h }`. The studio renderer automatically pans and zooms (`1.28x` desktop, clamped to edges) onto the target and draws a subtle focus ring.
-- **Keycap HUD:** Use `press` steps (or `{ "t": 6.2, "type": "keys", "keys": ["Meta", "K"] }` in `timeline.json`) to surface keyboard shortcuts and game controls cleanly.
-- **Native Portrait Rule (9:16 `social.mp4`):** Always record portrait natively (`--social`, `viewport === recordVideo.size`) — never crop a 16:9 desktop capture into 9:16.
+## Step 3 — Capture & Render (Owndale CLI Default or Custom Pipeline)
+You have two supported paths — pick whichever produces the best result for the product and environment:
 
-**Per-Tier Recipes:**
-- **Web Apps & Full-Stack (`tier1_web`, `tier4_fullstack`):** `--chrome browser`, `--backdrop studio` (or `warm` / `slate` / `midnight` to complement the app's palette).
-- **Browser Games (`category: "games"`):** `--chrome none`, keep the board large and centered, show real multi-move progression and score increases with keycap HUD.
-- **CLI & MCP Tools (`tier3_cli_mcp`):** Record real terminal runs with **VHS** (`.tape` → `.mp4`) or crisp terminal captures, then render with `--chrome terminal --backdrop midnight`.
-- **Extensions, Workflows, Agent Blueprints & Desktop (`tier2_dropin`, `tier5_desktop`):** Capture real before/after or trigger → output flows and render with `--chrome browser` (extensions) or `--chrome window`.
-
-## Step 4 — Render Studio Video, Cover & Matching Screenshots
+### Path A — Owndale Studio CLI (Recommended Fast Default)
+Use `npx owndale demo record` + `npx owndale demo render` (or MCP `owndale_demo_record` / `owndale_demo_render`) for a fast, reliable studio pipeline:
 ```bash
+npx owndale demo record <dir> --social --dark
 npx owndale demo render <dir> \
   --input <raw-desktop.webm> \
   --social-input <raw-social.webm> \
@@ -48,18 +43,29 @@ npx owndale demo render <dir> \
   --social \
   --frame-screenshots
 ```
-- **Consistent gallery:** Pass the same `--chrome` and `--backdrop` to `npx owndale demo frame-screenshots <dir>` so every gallery screenshot matches `cover.png`.
-- **Cover image rule:** `cover.png` must be an **unzoomed, fully populated "aha" frame** — never the intro title card, never an empty state, and never a byte-for-byte duplicate of any `screen-*.png`.
-- **Aim for 4–5 distinct screenshots:** Main workspace, core workflow/result, settings/customization, dark mode (filename containing `dark` gets dark chrome automatically), and mobile/responsive view.
+- **Clean raw input rule:** Always pass **clean, unedited footage** to `owndale demo render` — never feed a video that already has captions, keycaps, or intro/outro baked in (otherwise overlays will double up).
+- **Consistent gallery:** Use the same `--chrome` and `--backdrop` with `npx owndale demo frame-screenshots <dir>` so screenshots match `cover.png`.
 
-## Step 5 — Mandatory Visual Self-Inspection Gate
-Before showing media to the creator, inspect `cover.png`, every `screen-*.png`, and every returned `previewFrames` image from `demo.mp4` and `social.mp4` using your image-reading tool:
-1. **No clipping:** Headings, toasts, modals, and floating buttons are fully inside the frame.
-2. **No letterboxing or dead margins:** The app UI fills the studio window cleanly.
-3. **Cursor & focus accuracy:** In both 16:9 and 9:16, the cursor stays in frame and zooms land on the active control.
-4. **Caption legibility:** Captions are 4–8 words, crisp, and readable even at ~640px inline player width.
-5. **Populated cover:** `cover.png` immediately communicates what the product does at a glance.
+### Path B — Custom Playwright / VHS / FFmpeg Workflow (Allowed for Custom Craft or Sandboxes)
+You may use a custom Playwright, VHS, or FFmpeg capture/render pipeline whenever the product benefits from bespoke choreography (e.g., seeded game replays, real touch swipes, app-synced sound effects, custom palette/typography) or when a cloud sandbox blocks the CLI renderer — as long as you deliver the complete media contract (`demo.mp4`, native 9:16 `social.mp4`, populated `cover.png`, and matching `screen-*.png`) and pass every check in Step 5.
+
+### Creative Direction by Product Type
+- **Visual palette & framing:** Complement the product's own brand and colors (e.g., browser chrome for web/SaaS apps, clean edge-to-edge or frameless board for games, dark terminal for CLI/MCP tools, window chrome for desktop/workflows).
+- **Audio & sound design:** Match sound to the product — e.g. app-native or gameplay sound effects, subtle UI ticks, light music/narration when appropriate, or intentionally silent when quiet minimalism fits the tool (such as a distraction-free writer or CLI). Be deliberate rather than forgetting audio by accident.
+- **Native Portrait Rule (9:16 `social.mp4`):** Always capture portrait natively (`viewport === recordVideo.size`) — never crop a 16:9 desktop capture into 9:16.
+
+## Step 4 — Cover & Gallery Screenshots
+- **Cover image (`cover.png`):** Must be an **unzoomed, fully populated "aha" frame** — never an intro title card, never an empty state, and never a byte-for-byte duplicate of any `screen-*.png`.
+- **Aim for 3–5 distinct screenshots:** Main workspace, core workflow/result, settings/customization, dark mode (if supported), and mobile/responsive view.
+
+## Step 5 — Mandatory Visual & Quality Self-Inspection Gate
+Before showing media to the creator, inspect `cover.png`, every `screen-*.png`, and sampled frames from `demo.mp4` and `social.mp4` using your image-reading tool:
+1. **No clipping:** Headings, toasts, modals, and controls stay fully inside the frame.
+2. **No dead letterboxing or double overlays:** The app fills the stage cleanly with at most one caption/HUD layer.
+3. **Framing & legibility:** Key interactions stay clearly visible and readable in both 16:9 and 9:16 (even at ~640px inline player width).
+4. **Populated cover:** `cover.png` immediately communicates what the product does at a glance.
+5. **Deliberate audio:** Confirm whether `demo.mp4` and `social.mp4` have the intended audio track (via `ffprobe`) or were intentionally exported silent for this product.
 6. **Zero secrets/junk:** No API keys, personal emails, localhost stack traces, or placeholder text.
-7. **Evergreen:** No hardcoded price or license claims inside the video.
+7. **Evergreen:** No hardcoded price or license claims baked into the video.
 
 Fix any defect and re-render before presenting the finished media to the creator for approval.

@@ -125,7 +125,7 @@ Before submitting, verify both safety and accuracy:
    **Wait for explicit approval before publishing.**
 
 ## Step 5 — Connect, Publish & Auto-Fix Loop
-1. **Connect account (no secrets in chat):** Use `npx owndale connect` (browser-approved pairing) or an already configured `OWNDALE_TOKEN` environment variable. Never ask the creator to paste tokens or passwords into chat.
+1. **Connect account (no secrets in chat):** Use `npx owndale connect` (browser-approved pairing) or an already configured `OWNDALE_TOKEN` environment variable. Never ask the creator to paste tokens or passwords into chat. Note: local assistants stay paired for 30 days, while ephemeral cloud sandboxes (such as ChatGPT web) reset between sessions and will need a fresh pairing code — mention this briefly if you have to re-pair.
 2. **Publish:** Run `npx owndale publish` (or call MCP tool `owndale_publish`). Both automatically wait for Stage 2 verification (security, build, AI Red-Team, Claim-vs-Code QA, and Vision media audit).
    - If Stage 2 returns failures in `nextSteps`, `findings`, or `qaReport`, fix them in the release bundle and republish (up to 3 retries) until `status === "published"`.
    - If direct upload is unavailable (e.g. sandboxed web chat), hand the creator the complete release `.zip` (containing `owndale.json`, `README.md`, `CUSTOMIZE.md`, `demo/assets/icon.png`, and all declared media) and direct them to preview & publish it at `https://owndale.com/publish`.

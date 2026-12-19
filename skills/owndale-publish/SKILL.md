@@ -77,6 +77,7 @@ Ensure the release folder contains:
     *(Omit `upstreamRepoUrl` for original paid/free products; set `category: "games"` for games; set `permissions.network: "declared_hosts"` + `allowedHosts` when calling APIs.)*
 - **`README.md`** — Plain-English overview + 2-minute quickstart.
 - **`CUSTOMIZE.md`** — Architecture map + 3 copy-paste customization prompts for Claude, Cursor, Codex, or ChatGPT.
+- **`INSTALL.md`** *(required for every product)* — Buyer install steps: requirements, install, required permissions, persistent configuration, how to verify it works, troubleshooting, updates, and removal. It must include this line near the top: `> Using an AI agent? Follow the official Owndale setup skill: https://owndale.com/skills/owndale-setup/SKILL.md`. For unpacked Chrome extensions (loaded via `chrome://extensions` > Load unpacked), it must also say plainly that this is an unpacked install (not a Chrome Web Store install) and that **Developer mode must stay ON** or Chrome will disable the extension.
 - **`SETUP_WITH_AI.md`** *(Tier 4 only)* — Step-by-step AI deployment & self-hosting guide.
 - **Product Icon (Required, Free & Pro):** Every listing must include a square PNG or WebP icon (1024×1024 recommended, 512–4096 px, <= 5 MB) at `demo/assets/icon.png` (or `.webp`) and declare `"icon": "demo/assets/icon.png"` in `owndale.json`. Reuse a suitable icon if one already exists. Otherwise, if you can generate images, create original square artwork: one recognizable symbol on a distinctive full-bleed background, no text, no baked-in rounded corners; check legibility at 32 pixels and 48 pixels with rounded corners. Optional style references: `/play/roamly.svg`, `/play/invoice.svg`, `/play/inbox.svg` — Do not copy the artwork. If image generation is unavailable, ask the creator to supply a square PNG or WebP icon. Show the icon to the creator for approval before publishing.
 
@@ -129,7 +130,7 @@ Before submitting, verify both safety and accuracy:
 5. **Present Standardized Pre-Submission Checklist for Explicit Approval:** Show the creator a clear summary covering every item (with status):
    - Product name, tagline, description, and declared permissions / external costs
    - Price (remember: creator keeps 100%) and license (plus original developer attribution if open-source)
-   - Installation & customization docs (`README.md`, `CUSTOMIZE.md`, `INSTALL.md` / `SETUP_WITH_AI.md`)
+   - Installation & customization docs (`README.md`, `CUSTOMIZE.md`, `INSTALL.md` / `SETUP_WITH_AI.md`) — confirm `INSTALL.md` has the official setup skill link and, for unpacked Chrome extensions, the Developer-mode note
    - Media assets: product icon, cover image, screenshots, desktop demo video, portrait social video (explicitly call out any missing asset and ask for approval to proceed without it)
    - Functional testing & `npx owndale check --json` pre-flight result
    - Included file count & release ZIP size

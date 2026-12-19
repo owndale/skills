@@ -1,8 +1,9 @@
 ---
 name: owndale-setup
-version: 0.1.0
-updated: 2026-12-19
-description: Acquire, inspect, install, verify, maintain, and customize an Owndale product for its buyer.
+description: Use when a buyer shares an Owndale product URL, downloaded ZIP, or installed product and asks to download, install, configure, verify, troubleshoot, update, uninstall, or customize it. Supports non-technical buyers who want an AI agent to handle setup.
+metadata:
+  version: "0.1.0"
+  updated: "2026-12-19"
 ---
 
 # Owndale Setup
@@ -11,9 +12,21 @@ Help the buyer acquire and use the product. Use plain language. Do not claim suc
 
 ## Check capabilities and acquire
 
-Check access to the product URL or downloaded files, command execution, required registries and dependency installation, the intended client, persistent configuration, and functional testing. Do not infer capabilities from the agent or model name. If a required capability is missing, explain the limitation immediately and recommend an execution-capable coding agent. Report which steps remain pending.
+Check access to the product URL or downloaded files, command execution, required registries and dependency installation, the intended client, persistent configuration, and functional testing. Do not infer capabilities from the agent or model name. If a required capability is missing, explain the limitation immediately, complete any safe available work, recommend an execution-capable coding agent, and mark remaining steps pending.
 
-Start from the product URL, an existing download, extracted folder, or an authorized library item. Prefer official Owndale acquisition methods and respect ownership and access controls. Get explicit approval before a paid transaction. Never ask for passwords or private credentials in chat.
+Start from the product URL, an existing download, extracted folder, or an authorized library item. Prefer official Owndale acquisition methods and respect ownership and access controls. If the official setup skill URL cannot be reached, do not blindly execute downloaded scripts; rely on safe static inspection and report that live guidance could not be fetched. Get explicit approval before a paid transaction. Never ask for passwords or private credentials in chat.
+
+## Check existing state first
+
+Before installing, determine which situation applies:
+
+| Situation | Expected action |
+| --- | --- |
+| Never installed | Acquire, inspect, install, configure, and verify it. |
+| Already working | Preserve the installation, verify it still works, and explain how to use it. |
+| Installed but broken | Diagnose the cause, make safe reversible repairs, and re-verify. |
+| Requires an update | Avoid duplicate installations, back up settings and data, preserve customizations, update, and re-verify. |
+| Agent lacks a required capability | Complete available work, explain the specific limitation, and mark remaining steps pending. |
 
 ## Inspect before execution
 
@@ -36,10 +49,28 @@ Test from a clean process using the same startup command, working directory, env
 
 ## Recover and report
 
-If a step fails, identify whether the cause is a missing prerequisite, installation, configuration, permission, product defect or environment limitation. Make safe reversible corrections within the buyer's authorization, then retest the actual installation. Avoid uncontrolled retries and preserve data and configuration. Ask before consequential changes. If blocked, explain a clear recovery path.
+If a step fails, identify whether the cause is a missing prerequisite, broken import/dependency, installation, configuration, permission, product defect or environment limitation. Make safe reversible corrections within the buyer's authorization, then retest the actual installation. Avoid uncontrolled retries and preserve data and configuration. Ask before consequential changes. If blocked, explain a clear recovery path.
 
 Use these statuses accurately: Downloaded, Inspected, Installed, Configured, Verification pending, Restart required, Verified working, and Action required. Use Verified working only after the required functional checks succeed. Do not claim a restart was tested unless it was.
 
-Give a beginner-friendly summary: what and where was installed, which clients can access it, what was tested, how to use it, three useful example prompts or actions, required restart, costs and credentials, update and removal steps, and remaining limitations. For MCP, name the server in example prompts and include a prompt that asks the client to use that server and confirm the actual tool used. Availability can differ by client, mode and session.
+Finish with a standardized, beginner-friendly report. Use `ready to use` only after all required checks succeed; otherwise clearly display **Verification pending** and mark unfinished items with `⏳` or `⚠️`:
 
-After the original product works, offer product-specific customization. Preserve a working baseline and explain restoration. For updates or repair, avoid duplicate installations, back up relevant settings and data, preserve customizations, and verify again. Explain safe disable and uninstall steps.
+```text
+<Product Name> is ready to use.
+(or: <Product Name> — Verification pending)
+
+✅ Downloaded from Owndale
+✅ Installed on your <OS/location>
+✅ Connected to <Client>
+✅ <Tools/features available>
+✅ Verified through <actual verification method, e.g. a new client session>
+
+Try it
+"<One clear example prompt or command>"
+
+<Costs/credentials note, e.g. "No API key or additional subscription is required.">
+```
+
+Include where it was installed, which clients can access it, what was actually tested, two more useful example prompts or actions, any required restart, costs and credentials, update and removal steps, and remaining limitations. For MCP, name the server in example prompts and include a prompt that asks the client to use that server and confirm the actual tool used. Availability can differ by client, mode and session.
+
+After the original product works, offer product-specific customization. Preserve a working baseline and explain restoration. Explain safe disable and uninstall steps.

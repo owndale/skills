@@ -39,6 +39,8 @@ Pick the narrowest tier that fits the product:
 5. **`tier5_desktop` (Desktop Source Projects):** Use `subtype: "desktop_source"` and include `INSTALL.md` with supported OS platforms, prerequisites, and local build steps. Exclude compiled installers/binaries.
 - **Games:** Set `category: "games"` and choose the tier matching the runtime (`tier1_web` for browser games, `tier5_desktop` for desktop source).
 
+Before release, include buyer instructions for prerequisites, installation, configuration, a safe meaningful verification example, updates, and removal. State required permissions and costs. For MCP servers, identify the supported client and provide a tool-call example. Do not claim verification that was not performed.
+
 ## Step 2 — Prepare Required Files, Buyer Copy, Attribution & Icon
 Ensure the release folder contains:
 - **`owndale.json`** (run `npx owndale init` or `npx owndale init --tier tier4_fullstack` to scaffold).

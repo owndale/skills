@@ -1,6 +1,6 @@
 ---
 name: owndale-publish
-version: 0.4.5
+version: 0.4.6
 updated: 2026-12-18
 description: Build a new commercial product, prepare an existing project for sale, or publish and update a verified release on Owndale (owndale.com). Use whenever a creator wants to build, inspect, package, design an icon or demo for, security-check, publish, or update an app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on Owndale.
 ---
@@ -15,8 +15,12 @@ Full manifest schema and demo specification reference: `https://owndale.com/spec
 Detect what your current environment can actually do (don't assume capabilities from an AI product name) so you never push technical commands onto a non-technical creator:
 - **Skill retrieval fallback:** If `https://owndale.com/skill.md` is blocked, fetch `https://github.com/owndale/skills` or run `npx owndale skills install` (or read `OWNDALE-PUBLISH.md` inside a `/prepare` ZIP).
 - **Direct CLI / MCP + Network:** If you can run `npx owndale` and reach `owndale.com`, use the CLI/MCP workflow end-to-end (`inspect` → `init` → `demo record/render` → `check` → `connect` → `publish` → `status`).
-- **Fail Fast in Restricted / Offline Sandboxes:** Check upfront whether you have (a) shell/build access to install dependencies and run the app and (b) outbound network access to npm and `owndale.com`. If you are in a restricted or offline chat sandbox (e.g. `gemini.google.com`, Google AI Studio Playground, or free ChatGPT web), tell the creator **immediately in your first reply** that this chat cannot build the app, record authentic demos, or publish directly — and recommend switching to an AI tool with local or cloud-VM + web access (Claude Code, Cursor, Codex, Antigravity, Google AI Studio Apps at `https://aistudio.google.com/apps`, Replit, Grok Bot, Dots, Muse, or OpenClaw).
-- **Sandboxed / Offline Fallback:** **Never tell a non-technical creator to open Terminal.** If they still want offline packaging help, direct them to `https://owndale.com/prepare` (100% local in-browser sanitizer that strips `.env`/secrets/`node_modules` and embeds this skill) to create a safe ZIP and attach it (note: if a cloud builder like Google AI Studio Apps doesn't accept `.zip` uploads, tell them to unzip and attach the files). Prepare the release `.zip` offline using the inline `owndale.json` schema below, omit any unverified demo media you could not authentically record, and direct them to preview & publish at `https://owndale.com/publish`.
+- **Fail Fast & Two-Option Handoff in Restricted / Offline Sandboxes:** Before doing any preparation work, check whether your current environment has (a) local file access, (b) shell/build access to install dependencies and run the app, and (c) outbound network access to package registries (npm/PyPI) and `owndale.com`. If you are in a restricted or offline chat sandbox (e.g., standard ChatGPT web, ChatGPT Desktop in non-Codex mode, Claude web chat, `gemini.google.com`, or Google AI Studio Playground), tell the creator **immediately in your first reply** what is limited and offer two clear options:
+  1. **Recommended (hands-free):** Switch to an execution-capable AI coding assistant (**Claude Code, Cursor, OpenAI Codex, Google Antigravity, Google AI Studio Build at `https://aistudio.google.com/apps`, Replit, or OpenClaw**) so it can build, record authentic demos, and publish automatically.
+  2. **Stay here (assisted):** Offer to prepare `owndale.json`, listing copy, docs, and a release ZIP for manual upload at `https://owndale.com/publish` — clearly noting that builds, live demos, and direct submission cannot run in this chat.
+- **Multi-Product Repository Detection (Ask Before Packaging):** Before preparing a release, inspect whether the selected folder contains multiple independently usable apps, packages, or MCP servers (e.g., monorepos with `src/*`, `apps/*`, or `packages/*`). If multiple products exist, **stop and ask the creator** which product(s) they want to publish (e.g., *"I found 7 MCP servers in this folder. Would you like to publish a specific one, publish them individually, or package them together as a collection?"*). Never silently bundle an entire monorepo when the creator may only want one app.
+- **Keep the Original Project Clean (`.owndale/` Staging):** Stage generated release folders, intermediate media, reports, and release ZIPs inside `.owndale/` (e.g., `.owndale/release/`, `.owndale/media/`, `.owndale/reports/`, `.owndale/archives/`) — never scatter extra ZIPs or temp folders across the project root. Owndale CLI automatically excludes `.owndale/` from scans and uploads.
+- **Sandboxed / Offline Fallback:** **Never tell a non-technical creator to open Terminal.** If they choose assisted offline packaging, direct them to `https://owndale.com/prepare` (100% local in-browser sanitizer that strips `.env`/secrets/`node_modules` and embeds this skill) to create a safe ZIP and attach it (note: if a cloud builder like Google AI Studio Build doesn't accept `.zip` uploads, tell them to unzip and attach the files). Prepare the release `.zip` offline using the inline `owndale.json` schema below, omit any unverified demo media you could not authentically record, and direct them to preview & publish at `https://owndale.com/publish`.
 - **Packaging vs. App Code Changes (Strict Approval Rule):** Always separate **packaging files** (`owndale.json`, `README.md`, `CUSTOMIZE.md`, `demo/assets/`) from **application source edits**. Run preflight on the unchanged app first; if you find security, proxy, or privacy issues (e.g. open Nginx proxy, outdated CVEs, misleading privacy copy), explain the tradeoffs in plain English and **wait for explicit creator approval before modifying application code**.
 
 Next, infer the creator's starting point and preserve their product's natural visual identity (never force a dashboard onto a game, creative tool, or utility):
@@ -74,7 +78,9 @@ Ensure the release folder contains:
 - **`SETUP_WITH_AI.md`** *(Tier 4 only)* — Step-by-step AI deployment & self-hosting guide.
 - **Product Icon (Required, Free & Pro):** Every listing must include a square PNG or WebP icon (1024×1024 recommended, 512–4096 px, <= 5 MB) at `demo/assets/icon.png` (or `.webp`) and declare `"icon": "demo/assets/icon.png"` in `owndale.json`. Reuse a suitable icon if one already exists. Otherwise, if you can generate images, create original square artwork: one recognizable symbol on a distinctive full-bleed background, no text, no baked-in rounded corners; check legibility at 32 pixels and 48 pixels with rounded corners. Optional style references: `/play/roamly.svg`, `/play/invoice.svg`, `/play/inbox.svg` — Do not copy the artwork. If image generation is unavailable, ask the creator to supply a square PNG or WebP icon. Show the icon to the creator for approval before publishing.
 
-## Step 3 — Studio-Quality Local Demo Media & Visual Self-Inspection
+## Step 3 — Mandatory Local Demo Media & Visual Self-Inspection
+**Media preparation is a required stage of the AI publishing workflow — do NOT skip it just because the manifest schema permits missing optional fields.** Generate all applicable product media (icon, cover image, screenshots, desktop demo video, and portrait social video by default) and visually inspect them **before** requesting final creator approval. For CLI tools and MCP servers, authentic terminal or client interactions qualify as demonstrations. If you cannot create an asset (e.g., restricted sandbox or a product that genuinely cannot produce a useful video), explain why clearly and obtain **explicit creator approval** before proceeding without it. Never describe an incomplete release as ready for publication, and never fabricate application functionality or demo footage.
+
 For the complete storyboard, Playwright capture, camera/backdrop rendering, and 7-point visual QA playbook, follow **`owndale-demo`** (`https://owndale.com/skills/owndale-demo/SKILL.md`). All product demos, covers, and screenshots are created **locally on the creator's machine** and uploaded via `media` in `owndale.json`. Owndale extracts media to R2, strips promo videos from the buyer's source `.zip`, and verifies authenticity and zero leaked secrets via Vision QA.
 
 - **Included on Both Free & Pro Plans (`media` in `owndale.json`):**
@@ -118,17 +124,19 @@ Before submitting, verify both safety and accuracy:
    npx owndale check --json
    ```
    Fix every `severity: "error"` finding and re-run until clean.
-5. **Present Pre-Submission Summary for Explicit Approval:** Show the creator:
-   - Included files & bundle size
-   - Draft listing (`name`, `tagline`, `description`, declared permissions, any third-party API/infra costs)
-   - Proposed one-time price (remember: creator keeps 100%)
-   - Approved icon, `cover.png`, studio screenshots, and demo video(s)
+5. **Present Standardized Pre-Submission Checklist for Explicit Approval:** Show the creator a clear summary covering every item (with status):
+   - Product name, tagline, description, and declared permissions / external costs
+   - Price (remember: creator keeps 100%) and license (plus original developer attribution if open-source)
+   - Installation & customization docs (`README.md`, `CUSTOMIZE.md`, `INSTALL.md` / `SETUP_WITH_AI.md`)
+   - Media assets: product icon, cover image, screenshots, desktop demo video, portrait social video (explicitly call out any missing asset and ask for approval to proceed without it)
+   - Functional testing & `npx owndale check --json` pre-flight result
+   - Included file count & release ZIP size
    **Wait for explicit approval before publishing.**
 
-## Step 5 — Connect, Publish & Auto-Fix Loop
-1. **Connect account (no secrets in chat):** Use `npx owndale connect` (browser-approved pairing) or an already configured `OWNDALE_TOKEN` environment variable. Never ask the creator to paste tokens or passwords into chat. Note: local assistants stay paired for 30 days, while ephemeral cloud sandboxes (such as ChatGPT web) reset between sessions and will need a fresh pairing code — mention this briefly if you have to re-pair.
+## Step 5 — Connect, Publish & Safe Verification Recovery
+1. **Connect account (no secrets in chat):** Use `npx owndale connect` (browser-approved pairing) or an already configured `OWNDALE_TOKEN` environment variable. Never ask the creator to paste tokens or passwords into chat. Note: local assistants stay paired for 30 days, while ephemeral cloud sandboxes reset between sessions and will need a fresh pairing code — mention this briefly if you have to re-pair.
 2. **Publish:** Run `npx owndale publish` (or call MCP tool `owndale_publish`). Both automatically wait for Stage 2 verification (security, build, AI Red-Team, Claim-vs-Code QA, and Vision media audit).
-   - If Stage 2 returns failures in `nextSteps`, `findings`, or `qaReport`, fix them in the release bundle and republish (up to 3 retries) until `status === "published"`.
+   - If Stage 2 reports failures, inspect the full report (`npx owndale status <slug> --json`), distinguish confirmed security issues from suspected false positives or infrastructure errors, explain the required changes, and **ask for creator approval before modifying application behavior or security-sensitive code**. If verification fails again for the exact same reason after a fix, stop repeated submissions and report the unresolved issue to the creator.
    - If direct upload is unavailable (e.g. sandboxed web chat), hand the creator the complete release `.zip` (containing `owndale.json`, `README.md`, `CUSTOMIZE.md`, `demo/assets/icon.png`, and all declared media) and direct them to preview & publish it at `https://owndale.com/publish`.
 3. **Confirm status:** Run `npx owndale status <slug> --json` and only announce publication once status confirms it.
 

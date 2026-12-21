@@ -1,7 +1,7 @@
 ---
 name: owndale-publish
-version: 0.4.6
-updated: 2026-12-18
+version: 0.4.7
+updated: 2026-12-21
 description: Build a new commercial product, prepare an existing project for sale, or publish and update a verified release on Owndale (owndale.com). Use whenever a creator wants to build, inspect, package, design an icon or demo for, security-check, publish, or update an app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on Owndale.
 ---
 
@@ -121,13 +121,18 @@ For the complete storyboard, Playwright capture, camera/backdrop rendering, and 
 Before submitting, verify both safety and accuracy:
 1. **Claim-vs-Code Check:** Confirm every feature promised in `tagline`, `description`, and `README.md` is actually implemented (no dead buttons, TODO stubs, or fake outputs).
 2. **Hygiene:** Strip `.env*`, private keys (`.pem`, `.key`), `node_modules/`, `.next/`, `.venv/`, `__pycache__/`, and compiled binaries (`.exe`, `.dmg`, `.so`, `.dylib`). Keep raw unrendered recordings outside the release folder (`~/.cache/owndale/recordings/`).
-3. **Permissions & Containers:** Declare all outbound API hostnames in `permissions.allowedHosts` (or `"network": "none"`). Never use `privileged: true`, `network_mode: host`, `/var/run/docker.sock`, or `curl | sh`.
-4. **Run pre-flight checks:**
+3. **Permissions & Containers:** Declare all outbound API hostnames in `permissions.allowedHosts` (or `"network": "none"`). Never use `privileged: true`, `network_mode: host`, `/var/run/docker.sock`, or executable `curl | sh` in scripts or Dockerfiles.
+4. **Stage 2 Pre-Publish Security Checklist (Pass on First Try):** Before zipping, run a quick local audit so isolated Stage 2 scanners (OSV, Gitleaks, Semgrep, Docker, and Red-Team) pass on the first submission:
+   - **Dependencies & Runtime (OSV):** Run `osv-scanner scan -r .` (or `govulncheck ./...`, `pnpm audit --prod`, `npm audit --omit=dev`, `pip-audit`). Upgrade any `HIGH`/`CRITICAL` CVEs and bump outdated Go `stdlib` patch versions in `go.mod` / lockfiles (ask creator approval before modifying app dependencies).
+   - **Secrets, Placeholders & Tests (Gitleaks):** Never commit live provider keys (`sk_live_`, `AKIA`, `ghp_`, `AIza`, PEM files) anywhere—including tests. For UI/doc auth examples, use explicit placeholders (`Bearer ...`, `Bearer <YOUR_TOKEN>`, `Bearer ${TOKEN}`). In tests, generate dummy tokens at runtime or use clearly synthetic strings.
+   - **Docker & Lifecycle Hygiene:** Add a non-root `USER` (numeric UID or named user) in the final `Dockerfile` stage, and avoid `preinstall`/`postinstall` scripts in root or nested `package.json` files unless strictly necessary.
+   - **Sample URLs in Tests/Docs:** Use RFC 2606 reserved domains (`example.com`, `example.org`) with no query strings for sample Markdown image URLs in tests or documentation.
+5. **Run pre-flight checks:**
    ```bash
    npx owndale check --json
    ```
    Fix every `severity: "error"` finding and re-run until clean.
-5. **Present Standardized Pre-Submission Checklist for Explicit Approval:** Show the creator a clear summary covering every item (with status):
+6. **Present Standardized Pre-Submission Checklist for Explicit Approval:** Show the creator a clear summary covering every item (with status):
    - Product name, tagline, description, and declared permissions / external costs
    - Price (remember: creator keeps 100%) and license (plus original developer attribution if open-source)
    - Installation & customization docs (`README.md`, `CUSTOMIZE.md`, `INSTALL.md` / `SETUP_WITH_AI.md`) — confirm `INSTALL.md` has the official setup skill link and, for unpacked Chrome extensions, the Developer-mode note
@@ -139,7 +144,7 @@ Before submitting, verify both safety and accuracy:
 ## Step 5 — Connect, Publish & Safe Verification Recovery
 1. **Connect account (no secrets in chat):** Use `npx owndale connect` (browser-approved pairing) or an already configured `OWNDALE_TOKEN` environment variable. Never ask the creator to paste tokens or passwords into chat. Note: local assistants stay paired for 30 days, while ephemeral cloud sandboxes reset between sessions and will need a fresh pairing code — mention this briefly if you have to re-pair.
 2. **Publish:** Run `npx owndale publish` (or call MCP tool `owndale_publish`). Both automatically wait for Stage 2 verification (security, build, AI Red-Team, Claim-vs-Code QA, and Vision media audit).
-   - If Stage 2 reports failures, inspect the full report (`npx owndale status <slug> --json`), distinguish confirmed security issues from suspected false positives or infrastructure errors, explain the required changes, and **ask for creator approval before modifying application behavior or security-sensitive code**. If verification fails again for the exact same reason after a fix, stop repeated submissions and report the unresolved issue to the creator.
+   - If Stage 2 reports failures, inspect the full report (`npx owndale status <slug> --json`), distinguish confirmed security issues from non-blocking advisories or infrastructure errors, explain the required changes, and **ask for creator approval before modifying application behavior or security-sensitive code**. Keep listing metadata and price unchanged in `owndale.json` when submitting a correction (code, lockfiles, and `README.md` can all be updated), then resubmit via `npx owndale publish` or **Upload Fixed ZIP** in Creator Hub. If verification fails again for the exact same reason after a fix, stop repeated submissions and report the unresolved issue to the creator.
    - If direct upload is unavailable (e.g. sandboxed web chat), hand the creator the complete release `.zip` (containing `owndale.json`, `README.md`, `CUSTOMIZE.md`, `demo/assets/icon.png`, and all declared media) and direct them to preview & publish it at `https://owndale.com/publish`.
 3. **Confirm status:** Run `npx owndale status <slug> --json` and only announce publication once status confirms it.
 

@@ -1,6 +1,6 @@
 ---
 name: owndale-publish
-version: 0.4.7
+version: 0.4.8
 updated: 2026-12-21
 description: Build a new commercial product, prepare an existing project for sale, or publish and update a verified release on Owndale (owndale.com). Use whenever a creator wants to build, inspect, package, design an icon or demo for, security-check, publish, or update an app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on Owndale.
 ---
@@ -146,6 +146,7 @@ Before submitting, verify both safety and accuracy:
 2. **Publish:** Run `npx owndale publish` (or call MCP tool `owndale_publish`). Both automatically wait for Stage 2 verification (security, build, AI Red-Team, Claim-vs-Code QA, and Vision media audit).
    - If Stage 2 reports failures, inspect the full report (`npx owndale status <slug> --json`), distinguish confirmed security issues from non-blocking advisories or infrastructure errors, explain the required changes, and **ask for creator approval before modifying application behavior or security-sensitive code**. Keep listing metadata and price unchanged in `owndale.json` when submitting a correction (code, lockfiles, and `README.md` can all be updated), then resubmit via `npx owndale publish` or **Upload Fixed ZIP** in Creator Hub. If verification fails again for the exact same reason after a fix, stop repeated submissions and report the unresolved issue to the creator.
    - If direct upload is unavailable (e.g. sandboxed web chat), hand the creator the complete release `.zip` (containing `owndale.json`, `README.md`, `CUSTOMIZE.md`, `demo/assets/icon.png`, and all declared media) and direct them to preview & publish it at `https://owndale.com/publish`.
+   - **100/100 vs. Warnings:** Clean releases (0 blocking issues, 0 warnings) auto-publish live immediately. Releases with 0 blocking issues and ≥1 non-blocking advisory pause in **Ready to publish** so the creator can either click **Publish Now** in Creator Hub or fix the advisories first for `100/100`.
 3. **Confirm status:** Run `npx owndale status <slug> --json` and only announce publication once status confirms it.
 
 ## Step 6 — Hand Off to Launch

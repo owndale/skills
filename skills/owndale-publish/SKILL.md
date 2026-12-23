@@ -150,5 +150,5 @@ Before submitting, verify both safety and accuracy:
 3. **Confirm status:** Run `npx owndale status <slug> --json` and only announce publication once status confirms it.
 
 ## Step 6 — Hand Off to Launch
-- Share the live product URL (`https://owndale.com/apps/<slug>`) and their storefront link (`https://owndale.com/@<handle>`).
+- Share the live product URL (`https://owndale.com/apps/<slug>`) and their 0%-platform-fee storefront link (`https://owndale.com/@<handle>`), and note they can copy their **0%-fee direct app share link** from Creator Hub → `My Apps`.
 - Offer to switch to **`owndale-launch`** (`https://owndale.com/skills/owndale-launch/SKILL.md`) to draft launch posts and a promotion plan.

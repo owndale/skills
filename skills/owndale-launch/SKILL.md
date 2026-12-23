@@ -1,15 +1,15 @@
 ---
 name: owndale-launch
-description: Plan a launch and write tailored marketing posts for a published Owndale product using approved demos, Launch Kit assets, and direct product/storefront links. Use whenever a creator asks how to promote, announce, write X/LinkedIn/Reddit posts for, or get first buyers for their Owndale app or storefront.
+description: Plan a launch and write tailored marketing posts for a published Owndale product using approved demos, Launch Kit assets, and 0%-platform-fee creator links. Use whenever a creator asks how to promote, announce, write X/LinkedIn/Reddit posts for, or get first buyers for their Owndale app or storefront.
 ---
 
 # Owndale Launch Skill (`owndale-launch`)
 
-Help a creator turn a published Owndale product into real traffic and sales using verified product facts, approved media assets, and their direct product & storefront links.
+Help a creator turn a published Owndale product into real traffic and sales using verified product facts, approved media assets, and their **0%-platform-fee direct links**.
 
 ## Key Owndale Distribution Advantage
-- **Keep 100% of listed price:** Buyers cover a flat 10% platform fee plus card processing at checkout, so creators keep 100% of their listed price on every sale.
-- **Clean shareable links:** Share the direct product URL (`https://owndale.com/apps/<slug>`) or the creator's storefront (`https://owndale.com/@<handle>`).
+- **Keep 100% of listed price:** Buyers cover checkout fees — and when buyers arrive through the creator's **direct storefront link** (`https://owndale.com/@<handle>`) or the app's **0%-fee share link** (`https://owndale.com/apps/<slug>?ref=<creator_referral_code>`, copied from Creator Hub → `My Apps`), Owndale waives its 10% platform fee automatically (card processing still applies).
+- **Never guess a `?ref=` code:** Always use the creator's real storefront link (`/@<handle>`) or the exact opaque `?ref=r_...` app share link from Creator Hub / `owndale_launch_kit`.
 
 ## Step 1 — Gather Verified Facts & Approved Assets
 - **With MCP connected:** Call `owndale_launch_kit` (and `owndale_status`) with `slugOrId`, and `owndale_download_asset` if the creator wants local copies of approved videos/covers.
@@ -22,7 +22,7 @@ Ground every recommendation in what the product actually does (never invent test
 - Pick **2 matching channels** (e.g. X, LinkedIn, a relevant subreddit/Discord/Slack community, YouTube Shorts/Reels, or a niche newsletter) and note community self-promotion rules where applicable.
 
 ## Step 3 — Draft Ready-to-Post Launch Materials
-Produce concise, non-hype drafts tailored to each channel (lead with the visible problem → transformation → one-time price + full source ownership → direct link):
+Produce concise, non-hype drafts tailored to each channel (lead with the visible problem → transformation → one-time price + full source ownership → 0%-fee link):
 1. **X / Twitter launch post** (hook + 2-sentence outcome + short demo video attachment note + direct link).
 2. **LinkedIn post** (business problem solved, subscription replaced, transparent one-time price, direct link).
 3. **Community / Reddit value post** (story of why the creator built it, what it does, honest limitations, link only where rules allow).

@@ -26,6 +26,6 @@ For each candidate listing, check and summarize:
 
 ## Step 3 — Recommend & Hand Off Cleanly
 Present the top **1–3 verified matches** with:
-- Direct product link (`https://owndale.com/apps/<slug>`) and creator storefront (`https://owndale.com/@<handle>`)
+- Direct product link (`https://owndale.com/apps/<slug>`) and creator storefront (`https://owndale.com/@<handle>`, where direct visits waive Owndale's platform fee)
 - One-time price, what it does, runtime requirements, and verification summary
 - Never complete a paid checkout without explicit human approval. Once the user purchases and unzips the bundle, switch to **`owndale-setup`** (`https://owndale.com/skills/owndale-setup/SKILL.md`) to audit, install, and customize it.

@@ -1,7 +1,7 @@
 ---
 name: owndale-publish
-version: 0.4.9
-updated: 2026-12-26
+version: 0.4.10
+updated: 2026-12-27
 description: Build a new commercial product, prepare an existing project for sale, or publish and update a verified release on Owndale (owndale.com). Use whenever a creator wants to build, inspect, package, design an icon or demo for, security-check, publish, or update an app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on Owndale.
 ---
 
@@ -15,7 +15,8 @@ Full manifest schema and demo specification reference: `https://owndale.com/spec
 Detect what your current environment can actually do (don't assume capabilities from an AI product name) so you never push technical commands onto a non-technical creator:
 - **Skill retrieval fallback:** If `https://owndale.com/skill.md` is blocked, fetch `https://github.com/owndale/skills` or run `npx owndale skills install` (or read `OWNDALE-PUBLISH.md` inside a `/prepare` ZIP).
 - **Direct CLI / MCP + Network:** If you can run `npx owndale` and reach `owndale.com`, use the CLI/MCP workflow end-to-end (`inspect` → `init` → `demo record/render` → `check` → `connect` → `publish` → `status`).
-- **Fail Fast & Two-Option Handoff in Restricted / Offline Sandboxes:** Before doing any preparation work, check whether your current environment has (a) local file access, (b) shell/build access to install dependencies and run the app, and (c) outbound network access to package registries (npm/PyPI) and `owndale.com`. If you are in a restricted or offline chat sandbox (e.g., standard ChatGPT web, ChatGPT Desktop in non-Codex mode, Claude web chat, `gemini.google.com`, or Google AI Studio Playground), tell the creator **immediately in your first reply** what is limited and offer two clear options:
+- **Request Available Permissions Before Falling Back:** In execution-capable coding assistants (**Claude Code, Cursor, OpenAI Codex, Google Antigravity, Replit, OpenClaw**), if a sandbox blocks outbound network access (npm/PyPI/GitHub/`owndale.com`) or shell commands on the first attempt, **request the needed network or execution permission through your native approval flow first** rather than stopping with an incomplete draft.
+- **Fail Fast & Two-Option Handoff in Genuinely Offline Sandboxes:** Before doing preparation work, check whether your current environment has (a) local file access, (b) shell/build access to install dependencies and run the app, and (c) outbound network access to package registries (npm/PyPI) and `owndale.com` (including after requesting available permissions). Only if you are in a genuinely restricted or offline chat sandbox without requestable network/shell execution (e.g., standard ChatGPT web, ChatGPT Desktop in non-Codex mode, Claude web chat, `gemini.google.com`, or Google AI Studio Playground), tell the creator **immediately in your first reply** what is limited and offer two clear options:
   1. **Recommended (hands-free):** Switch to an execution-capable AI coding assistant (**Claude Code, Cursor, OpenAI Codex, Google Antigravity, Google AI Studio Build at `https://aistudio.google.com/apps`, Replit, or OpenClaw**) so it can build, record authentic demos, and publish automatically.
   2. **Stay here (assisted):** Offer to prepare `owndale.json`, listing copy, docs, and a release ZIP for manual upload at `https://owndale.com/publish` — clearly noting that builds, live demos, and direct submission cannot run in this chat.
 - **Multi-Product Repository Detection (Ask Before Packaging):** Before preparing a release, inspect whether the selected folder contains multiple independently usable apps, packages, or MCP servers (e.g., monorepos with `src/*`, `apps/*`, or `packages/*`). If multiple products exist, **stop and ask the creator** which product(s) they want to publish (e.g., *"I found 7 MCP servers in this folder. Would you like to publish a specific one, publish them individually, or package them together as a collection?"*). Never silently bundle an entire monorepo when the creator may only want one app.
@@ -48,6 +49,7 @@ Ensure the release folder contains:
   - **Net Payout Preview (always show the creator before locking a paid price):** Buyers pay the exact listed price (zero checkout surcharges). All fees include Stripe card processing: **10% + $0.30** on Direct Link sales (Free), **5% + $0.30** on Direct Link sales (Pro — pays for itself at $580/mo direct), and **20%** flat on Owndale Marketplace & AI-agent discovery.
   - **Product `name`:** Crisp 2–4 words (**<= 32 characters**, no long subtitle dashes) so it fits cleanly on cards and social previews.
   - **Human vs. Agent Copy Rule:** Write `tagline` (<= 110 chars), `description`, and `README.md` in plain, outcome-focused English for everyday buyers (lead with the problem solved and time/money saved — never tech-stack jargon). Put architecture maps, env vars, and technical setup inside `CUSTOMIZE.md` and `SETUP_WITH_AI.md`.
+  - **Brand Capitalization Rule:** Always write the brand name as `Owndale` (never `OwnDale`, `Own Dale`, or `Own-Dale`). Use lowercase `owndale` for URLs, CLI commands, package names, and technical identifiers.
   - **Open-Source Attribution Rule:** If packaging a third-party permissive open-source project (MIT, Apache-2.0, BSD, ISC), set `priceCents: 0`, preserve the original `LICENSE` file verbatim, set `upstreamRepoUrl` in `owndale.json`, and clearly credit the original author in `description` and `README.md`.
   - **Minimal Valid `owndale.json` (for offline / sandboxed ZIP prep):**
     ```json
@@ -59,12 +61,13 @@ Ensure the release folder contains:
       "tagline": "Short outcome-focused one-liner (<= 110 chars).",
       "description": "Plain-English description of what it solves and what's included.",
       "tier": "tier1_web",
-      "subtype": "static_web",
+      "subtype": "local_web",
       "category": "productivity",
       "priceCents": 0,
       "license": "MIT",
+      "entryPoint": "index.html",
       "upstreamRepoUrl": "https://github.com/owner/repo",
-      "compatibleAgents": ["claude-code", "cursor", "codex", "chatgpt"],
+      "compatibleAgents": ["claude", "cursor", "codex", "standalone"],
       "permissions": { "network": "none", "allowedHosts": [], "requiresApiKey": false, "apiKeyProviders": [] },
       "icon": "demo/assets/icon.png",
       "media": {
@@ -75,10 +78,10 @@ Ensure the release folder contains:
       }
     }
     ```
-    *(Omit `upstreamRepoUrl` for original paid/free products; set `category: "games"` for games; set `permissions.network: "declared_hosts"` + `allowedHosts` when calling APIs.)*
+    *(Omit `upstreamRepoUrl` for original paid/free products; set `category: "games"` for games; set `permissions.network: "declared_apis_only"` + `allowedHosts` when calling APIs.)*
 - **`README.md`** — Plain-English overview + 2-minute quickstart.
 - **`CUSTOMIZE.md`** — Architecture map + 3 copy-paste customization prompts for Claude, Cursor, Codex, or ChatGPT.
-- **`INSTALL.md`** *(required for every product)* — Buyer install steps: requirements, install, required permissions, persistent configuration, how to verify it works, troubleshooting, updates, and removal. It must include this line near the top: `> Using an AI agent? Follow the official Owndale setup skill: https://owndale.com/skills/owndale-setup/SKILL.md`. For unpacked Chrome extensions (loaded via `chrome://extensions` > Load unpacked), it must also say plainly that this is an unpacked install (not a Chrome Web Store install) and that **Developer mode must stay ON** or Chrome will disable the extension.
+- **`INSTALL.md`** *(required for every product)* — Buyer install steps: requirements, install, required permissions, persistent configuration, how to verify it works, troubleshooting, updates, and removal. Always document installing directly from the **downloaded Owndale release files first** so buyers can install and keep the exact version they acquired (list upstream plugin marketplaces, registries, or `npx` shortcuts only as optional alternatives, noting they may pull a newer upstream version). It must include this line near the top: `> Using an AI agent? Follow the official Owndale setup skill: https://owndale.com/skills/owndale-setup/SKILL.md`. For unpacked Chrome extensions (loaded via `chrome://extensions` > Load unpacked), it must also say plainly that this is an unpacked install (not a Chrome Web Store install) and that **Developer mode must stay ON** or Chrome will disable the extension.
 - **`SETUP_WITH_AI.md`** *(Tier 4 only)* — Step-by-step AI deployment & self-hosting guide.
 - **Product Icon (Required, Free & Pro):** Every listing must include a square PNG or WebP icon (1024×1024 recommended, 512–4096 px, <= 5 MB) at `demo/assets/icon.png` (or `.webp`) and declare `"icon": "demo/assets/icon.png"` in `owndale.json`. Reuse a suitable icon if one already exists. Otherwise, if you can generate images, create original square artwork: one recognizable symbol on a distinctive full-bleed background, no text, no baked-in rounded corners; check legibility at 32 pixels and 48 pixels with rounded corners. Optional style references: `/play/roamly.svg`, `/play/invoice.svg`, `/play/inbox.svg` — Do not copy the artwork. If image generation is unavailable, ask the creator to supply a square PNG or WebP icon. Show the icon to the creator for approval before publishing.
 
@@ -145,10 +148,10 @@ Before submitting, verify both safety and accuracy:
 ## Step 5 — Connect, Publish & Safe Verification Recovery
 1. **Connect account (no secrets in chat):** Use `npx owndale connect` (browser-approved pairing) or an already configured `OWNDALE_TOKEN` environment variable. Never ask the creator to paste tokens or passwords into chat. Note: local assistants stay paired for 30 days, while ephemeral cloud sandboxes reset between sessions and will need a fresh pairing code — mention this briefly if you have to re-pair.
 2. **Publish:** Run `npx owndale publish` (or call MCP tool `owndale_publish`). Both automatically wait for Stage 2 verification (security, build, AI Red-Team, Claim-vs-Code QA, and Vision media audit).
-   - If Stage 2 reports failures, inspect the full report (`npx owndale status <slug> --json`), distinguish confirmed security issues from non-blocking advisories or infrastructure errors, explain the required changes, and **ask for creator approval before modifying application behavior or security-sensitive code**. Keep listing metadata and price unchanged in `owndale.json` when submitting a correction (code, lockfiles, and `README.md` can all be updated), then resubmit via `npx owndale publish` or **Upload Fixed ZIP** in Creator Hub. If verification fails again for the exact same reason after a fix, stop repeated submissions and report the unresolved issue to the creator.
+   - If Stage 2 reports failures, inspect the full report (`npx owndale status <slug> --json`), distinguish confirmed security issues from non-blocking advisories or infrastructure errors, and explain the exact failures and proposed changes clearly to the creator. **Always request renewed creator approval before resubmitting** whenever you modify application behavior, security-sensitive code, package structure (e.g. monorepo to standalone), package manager/lockfile, removed or added files (including tests), start script/transport, or runtime dependencies. Before resubmitting a revised package, **repeat functional verification against the exact final release package** (not an earlier copy) and confirm `INSTALL.md`, listing copy, and demo media remain accurate. Keep listing metadata and price unchanged in `owndale.json` when submitting a correction (code, lockfiles, and `README.md` can all be updated), then resubmit via `npx owndale publish` or **Upload Fixed ZIP** in Creator Hub. If verification fails again for the exact same reason after a fix, stop repeated submissions and report the unresolved issue to the creator.
    - If direct upload is unavailable (e.g. sandboxed web chat), hand the creator the complete release `.zip` (containing `owndale.json`, `README.md`, `CUSTOMIZE.md`, `demo/assets/icon.png`, and all declared media) and direct them to preview & publish it at `https://owndale.com/publish`.
    - **100/100 vs. Warnings:** Clean releases (0 blocking issues, 0 warnings) auto-publish live immediately. Releases with 0 blocking issues and ≥1 non-blocking advisory pause in **Ready to publish** so the creator can either click **Publish Now** in Creator Hub or fix the advisories first for `100/100`.
-3. **Confirm status:** Run `npx owndale status <slug> --json` and only announce publication once status confirms it.
+3. **Confirm status & report full history:** Run `npx owndale status <slug> --json` and only announce publication once status confirms it. In your final summary, **always disclose any failed submission attempts, the exact corrections made (including removed files, lockfile/dependency changes, or script changes), and which tests were re-run on the final published package**.
 
 ## Step 6 — Hand Off to Launch
 - Share the live product URL (`https://owndale.com/apps/<slug>`) and their Direct Storefront Link (`https://owndale.com/@<handle>`), and note they can copy their **Direct Link** (`?ref=r_...`, lower all-in fee: `10% + $0.30` on Free, `5% + $0.30` on Pro) from Creator Hub → `My Apps`.

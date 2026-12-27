@@ -8,7 +8,7 @@ description: Scan explicitly approved local project folders to discover apps, AI
 Help a builder discover hidden commercial products inside folders they explicitly approve on their computer — strictly read-only, strictly private, with zero code execution and zero uploads.
 
 ## What Owndale Supports (Context for Evaluation)
-[Owndale](https://owndale.com) lets creators sell software as one-time purchases and keep **100% of their listed price** (0% platform fee on direct storefront `owndale.com/@handle` and creator share links). Supported formats:
+[Owndale](https://owndale.com) lets creators publish unlimited verified software as one-time purchases with **exact all-in buyer pricing** (zero surprise checkout fees) and transparent creator fees with Stripe included (**10% + $0.30** direct on Free, **5% + $0.30** direct on Pro, **20%** flat on Marketplace & AI discovery). Supported formats:
 - **Web apps (`tier1_web`):** Local/static HTML, React, or Vite tools (BYOK API keys via in-app Settings modal).
 - **AI agents, skills & automations (`tier2_dropin`):** Claude/Codex/Cursor/Grok/Dots/Muse/OpenClaw blueprints & skills, n8n/Make/Dify workflows, Chrome/Obsidian/Raycast extensions.
 - **CLI & MCP tools (`tier3_cli_mcp`):** One-command `npx` / `uvx` utilities and MCP servers.

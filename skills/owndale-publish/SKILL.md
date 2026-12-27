@@ -7,7 +7,7 @@ description: Build a new commercial product, prepare an existing project for sal
 
 # Owndale Publish Skill (`owndale-publish`)
 
-Help a creator **build**, **prepare**, **verify**, and **publish** a personal app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on [Owndale](https://owndale.com) — where creators keep **100% of their listed price**.
+Help a creator **build**, **prepare**, **verify**, and **publish** a personal app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on [Owndale](https://owndale.com) — where buyers pay exact all-in one-time prices and creators can publish unlimited verified apps on Free.
 
 Full manifest schema and demo specification reference: `https://owndale.com/spec/v1.md`.
 
@@ -44,7 +44,8 @@ Before release, include buyer instructions for prerequisites, installation, conf
 ## Step 2 — Prepare Required Files, Buyer Copy, Attribution & Icon
 Ensure the release folder contains:
 - **`owndale.json`** (run `npx owndale init` or `npx owndale init --tier tier4_fullstack` to scaffold).
-  - **Prices (cents):** `0` (Free), `500` ($5), `900` ($9), `1900` ($19), `2900` ($29), `4900` ($49), `7900` ($79), `14900` ($149). Free plan supports up to 25 active apps (up to 5 paid); Owndale Pro supports up to 50 active apps (free or paid).
+  - **Prices (cents):** `0` (Free), `500` ($5), `900` ($9), `1900` ($19), `2900` ($29), `4900` ($49), `7900` ($79), `14900` ($149). Active published apps are unlimited on Free and Pro. Monthly submission quotas: **10 app submissions/month on Free**, **50 app submissions/month on Pro ($29/mo Founding Rate)** — always run `npx owndale check --json` locally first so broken drafts never consume a submission, and remind first-time creators to verify their Owndale email address before submitting.
+  - **Net Payout Preview (always show the creator before locking a paid price):** Buyers pay the exact listed price (zero checkout surcharges). All fees include Stripe card processing: **10% + $0.30** on Direct Link sales (Free), **5% + $0.30** on Direct Link sales (Pro — pays for itself at $580/mo direct), and **20%** flat on Owndale Marketplace & AI-agent discovery.
   - **Product `name`:** Crisp 2–4 words (**<= 32 characters**, no long subtitle dashes) so it fits cleanly on cards and social previews.
   - **Human vs. Agent Copy Rule:** Write `tagline` (<= 110 chars), `description`, and `README.md` in plain, outcome-focused English for everyday buyers (lead with the problem solved and time/money saved — never tech-stack jargon). Put architecture maps, env vars, and technical setup inside `CUSTOMIZE.md` and `SETUP_WITH_AI.md`.
   - **Open-Source Attribution Rule:** If packaging a third-party permissive open-source project (MIT, Apache-2.0, BSD, ISC), set `priceCents: 0`, preserve the original `LICENSE` file verbatim, set `upstreamRepoUrl` in `owndale.json`, and clearly credit the original author in `description` and `README.md`.
@@ -134,7 +135,7 @@ Before submitting, verify both safety and accuracy:
    Fix every `severity: "error"` finding and re-run until clean.
 6. **Present Standardized Pre-Submission Checklist for Explicit Approval:** Show the creator a clear summary covering every item (with status):
    - Product name, tagline, description, and declared permissions / external costs
-   - Price (remember: creator keeps 100%) and license (plus original developer attribution if open-source)
+   - Price (show the creator's exact net payout for Direct Free, Direct Pro, and Marketplace & AI discovery) and license (plus original developer attribution if open-source)
    - Installation & customization docs (`README.md`, `CUSTOMIZE.md`, `INSTALL.md` / `SETUP_WITH_AI.md`) — confirm `INSTALL.md` has the official setup skill link and, for unpacked Chrome extensions, the Developer-mode note
    - Media assets: product icon, cover image, screenshots, desktop demo video, portrait social video (explicitly call out any missing asset and ask for approval to proceed without it)
    - Functional testing & `npx owndale check --json` pre-flight result
@@ -150,5 +151,5 @@ Before submitting, verify both safety and accuracy:
 3. **Confirm status:** Run `npx owndale status <slug> --json` and only announce publication once status confirms it.
 
 ## Step 6 — Hand Off to Launch
-- Share the live product URL (`https://owndale.com/apps/<slug>`) and their 0%-platform-fee storefront link (`https://owndale.com/@<handle>`), and note they can copy their **0%-fee direct app share link** from Creator Hub → `My Apps`.
+- Share the live product URL (`https://owndale.com/apps/<slug>`) and their Direct Storefront Link (`https://owndale.com/@<handle>`), and note they can copy their **Direct Link** (`?ref=r_...`, lower all-in fee: `10% + $0.30` on Free, `5% + $0.30` on Pro) from Creator Hub → `My Apps`.
 - Offer to switch to **`owndale-launch`** (`https://owndale.com/skills/owndale-launch/SKILL.md`) to draft launch posts and a promotion plan.

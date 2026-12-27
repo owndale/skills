@@ -1,6 +1,9 @@
 ---
 name: owndale-find
 description: Scan explicitly approved local project folders to discover apps, AI agents, automations, CLI/MCP tools, browser extensions, or games worth selling on Owndale (owndale.com). Use whenever a user asks to look through their projects, repos, workflows, or automations to find things they built that other people might pay for.
+metadata:
+  version: "0.1.0"
+  updated: "2026-12-27"
 ---
 
 # Owndale Find Skill (`owndale-find`)

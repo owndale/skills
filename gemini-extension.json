@@ -1,0 +1,13 @@
+{
+  "name": "owndale",
+  "version": "0.5.0",
+  "description": "Discover verified one-time software on Owndale and prepare, security-check, demo, and publish your own apps and AI agent blueprints.",
+  "mcpServers": {
+    "owndale": {
+      "httpUrl": "https://owndale.com/mcp"
+    },
+    "owndale-creator": {
+      "httpUrl": "https://owndale.com/mcp/creator"
+    }
+  }
+}

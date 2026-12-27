@@ -1,8 +1,9 @@
 ---
 name: owndale-demo
-version: 0.2.0
-updated: 2026-12-18
 description: Storyboard, capture, render, and visually QA distinctive, high-craft product demo videos (16:9 + native 9:16), covers, and screenshots for Owndale listings. Use whenever creating or upgrading demo media for any Owndale product.
+metadata:
+  version: "0.2.1"
+  updated: "2026-12-27"
 ---
 
 # Owndale Product Demo Skill (`owndale-demo`)

@@ -1,0 +1,23 @@
+{
+  "name": "owndale",
+  "version": "0.5.0",
+  "description": "Discover verified one-time-purchase personal software, AI agent blueprints, and MCP tools on Owndale—or prepare, demo, security-check, and publish your own.",
+  "author": {
+    "name": "Owndale",
+    "url": "https://owndale.com",
+    "email": "support@owndale.com"
+  },
+  "homepage": "https://owndale.com",
+  "repository": "https://github.com/owndale/skills",
+  "license": "MIT",
+  "keywords": [
+    "owndale",
+    "marketplace",
+    "mcp",
+    "software",
+    "agent-blueprints",
+    "publish"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}

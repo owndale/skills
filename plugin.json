@@ -1,0 +1,14 @@
+{
+  "name": "owndale",
+  "version": "0.5.0",
+  "description": "Buy and sell verified personal software securely on Owndale — includes interactive Trust Card MCP Apps, OAuth creator tools, and all 6 official Owndale Agent Skills.",
+  "author": {
+    "name": "Owndale",
+    "url": "https://owndale.com"
+  },
+  "homepage": "https://owndale.com",
+  "license": "MIT",
+  "skills": "./skills",
+  "mcpConfig": "./mcp_config.json",
+  "logo": "./assets/logo.svg"
+}

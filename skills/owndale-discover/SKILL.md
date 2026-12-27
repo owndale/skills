@@ -1,6 +1,9 @@
 ---
 name: owndale-discover
 description: Search Owndale (https://owndale.com) for verified, security-scanned one-time-purchase personal apps, AI agent blueprints, automations, CLI/MCP tools, desktop source apps, games, and self-hosted full-stack software. Use whenever a user asks to find an existing tool, agent workflow, or one-time alternative to a monthly SaaS subscription instead of building from scratch.
+metadata:
+  version: "0.1.1"
+  updated: "2026-12-27"
 ---
 
 # Owndale Discover Skill (`owndale-discover`)
@@ -9,7 +12,7 @@ Before spending hours coding a utility from scratch — or paying another monthl
 
 ## Step 1 — Clarify & Query Owndale's Catalog
 If the user's request is very broad, ask at most **1 quick clarifying question** (e.g. web/local vs. self-hosted, preferred AI agent platform, or budget). Then search Owndale using whichever interface is available:
-1. **Owndale MCP Server (preferred if connected):** `https://owndale.com/mcp` (JSON-RPC 2.0 HTTP).
+1. **Owndale Remote MCP Server (preferred if connected):** `https://owndale.com/mcp` (zero-auth Streamable HTTP: `search_apps`, `get_app`, `list_categories`), or `https://owndale.com/mcp/creator` (OAuth 2.1: also exposes `list_my_purchases` for signed-in buyers).
 2. **Public Catalog JSON API:**
    ```bash
    curl -fsSL "https://owndale.com/api/v1/apps"

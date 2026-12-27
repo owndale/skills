@@ -1,6 +1,6 @@
 ---
 name: owndale-publish
-version: 0.4.10
+version: 0.4.11
 updated: 2026-12-27
 description: Build a new commercial product, prepare an existing project for sale, or publish and update a verified release on Owndale (owndale.com). Use whenever a creator wants to build, inspect, package, design an icon or demo for, security-check, publish, or update an app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on Owndale.
 ---
@@ -36,8 +36,8 @@ Pick the narrowest tier that fits the product:
    - Agent Blueprints (Claude, Codex, Cursor, Grok Bot, Dots, Muse, OpenClaw, Gemini): include `MEMORIES.md` (or `SOUL.md`), `skills/*.md` (or `SKILL.md`), `ROUTINES.md`, `INTEGRATIONS.md`, and `INSTALL.md` with a copy-paste setup prompt.
    - Workflows & Extensions: n8n/Make/Dify JSON/YAML workflows, Chrome Extensions, Obsidian/Raycast plugins.
 3. **`tier3_cli_mcp` (CLI & MCP Tools):** One-command `npx` / `uvx` utilities and stdio/HTTP MCP servers.
-4. **`tier4_fullstack` (Full-Stack Self-Hosted Apps & Docker Stacks, up to 100 MB):** Include `fullstack` config in `owndale.json` (`framework`, `runtime`, `services`, typed `envVars`, `estimatedMonthlyCost`, and `liveDemoUrl` for paid listings), `SETUP_WITH_AI.md`, `.env.example`, lockfile, and hardened `Dockerfile` / `docker-compose.yml` or 1-click `deployUrls`.
-5. **`tier5_desktop` (Desktop Source Projects):** Use `subtype: "desktop_source"` and include `INSTALL.md` with supported OS platforms, prerequisites, and local build steps. Exclude compiled installers/binaries.
+4. **`tier4_fullstack` (Full-Stack Self-Hosted Apps & Docker Stacks, up to 100 MB / 5,000 files):** Include `fullstack` config in `owndale.json` (`framework`, `runtime`, `services`, typed `envVars`, `estimatedMonthlyCost`, and `liveDemoUrl` for paid listings), `SETUP_WITH_AI.md`, `.env.example`, lockfile, and hardened `Dockerfile` / `docker-compose.yml` or 1-click `deployUrls`.
+5. **`tier5_desktop` (Desktop Source Projects, up to 100 MB / 5,000 files):** Use `subtype: "desktop_source"` and include `INSTALL.md` with supported OS platforms, prerequisites, and local build steps. Exclude compiled installers/binaries.
 - **Games:** Set `category: "games"` and choose the tier matching the runtime (`tier1_web` for browser games, `tier5_desktop` for desktop source).
 
 Before release, include buyer instructions for prerequisites, installation, configuration, a safe meaningful verification example, updates, and removal. State required permissions and costs. For MCP servers, identify the supported client and provide a tool-call example. Do not claim verification that was not performed.
@@ -106,7 +106,7 @@ For the complete storyboard, Playwright capture, camera/backdrop rendering, and 
 - **Timing & Visual Consistency Standards:**
   - Intro `3.5s` so title + tagline are readable without pausing; outro `2.5s`.
   - Keep video captions short (**4–8 words**) and large (**>= 34px bold at 1080p**) so they remain effortlessly readable inside a ~640px inline listing player without going full-screen.
-  - Interactive apps should prefer a live cursor walkthrough (12–22s) with subtle mute-safe SFX (on by default in `owndale demo render`) over a static slideshow.
+  - Interactive apps should prefer a live cursor walkthrough (12–22s) with subtle mute-safe sound effects (SFX, on by default in `owndale demo render`) over a static slideshow; deliberate silence is fine for quiet writing or reading tools (see `owndale-demo` for audio & sound guidance).
   - Aim for **4–5 distinct screenshots** covering core features (main workspace, settings/provider config, dark mode, key workflows, mobile view) rather than near-duplicate empty screens.
   - For AI apps demonstrated without paid API keys, use a controlled local mock provider and **clearly label simulated responses** in the UI/captions (never present mocked replies as real AI output).
   - `cover.png` must show an **unzoomed, fully populated "aha" state** (never the intro card, an empty screen, or a byte-for-byte duplicate of any `screen-*.png`).

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "owndale": {
+      "type": "http",
+      "url": "https://owndale.com/mcp"
+    },
+    "owndale-creator": {
+      "type": "http",
+      "url": "https://owndale.com/mcp/creator"
+    }
+  }
+}

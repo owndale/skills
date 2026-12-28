@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "owndale",
+  "version": "0.5.0",
+  "description": "Discover verified one-time-purchase personal software, AI agent blueprints, and MCP tools on Owndale—or manage and publish your own.",
+  "author": {
+    "name": "Owndale",
+    "email": "support@owndale.com",
+    "url": "https://owndale.com"
+  },
+  "homepage": "https://owndale.com",
+  "repository": "https://github.com/owndale/skills",
+  "license": "MIT",
+  "keywords": [
+    "owndale",
+    "marketplace",
+    "mcp",
+    "software",
+    "agent-blueprints",
+    "publish"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Owndale",
+        "shortDescription": "Buy & sell verified apps",
+        "longDescription": "Search Owndale's verified marketplace of one-time-purchase personal apps, AI agent blueprints, workflows, and CLI/MCP tools, inspect Trust Cards and declared permissions, or connect your Owndale account via OAuth 2.1 to manage listings, verification status, Launch Kits, and your purchased library.",
+        "developerName": "Owndale",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Search Owndale for a verified one-time-purchase productivity or invoice app.",
+          "Inspect the Trust Card and permissions for an Owndale listing.",
+          "List my Owndale products and check verification status."
+        ]
+      },
+      "requires_local_executor": false
+    }
+  }
+}

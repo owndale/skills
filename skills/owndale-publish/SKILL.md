@@ -2,8 +2,8 @@
 name: owndale-publish
 description: Build a new commercial product, prepare an existing project for sale, or publish and update a verified release on Owndale (owndale.com). Use whenever a creator wants to build, inspect, package, design an icon or demo for, security-check, publish, or update an app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on Owndale.
 metadata:
-  version: "0.4.12"
-  updated: "2026-12-27"
+  version: "0.4.13"
+  updated: "2026-12-28"
 ---
 
 # Owndale Publish Skill (`owndale-publish`)
@@ -46,7 +46,7 @@ Before release, include buyer instructions for prerequisites, installation, conf
 ## Step 2 — Prepare Required Files, Buyer Copy, Attribution & Icon
 Ensure the release folder contains:
 - **`owndale.json`** (run `npx owndale init` or `npx owndale init --tier tier4_fullstack` to scaffold).
-  - **Prices (cents):** `0` (Free), `500` ($5), `900` ($9), `1900` ($19), `2900` ($29), `4900` ($49), `7900` ($79), `14900` ($149). Active published apps are unlimited on Free and Pro. Monthly submission quotas: **10 app submissions/month on Free**, **50 app submissions/month on Pro ($29/mo Founding Rate)** — always run `npx owndale check --json` locally first so broken drafts never consume a submission, and remind first-time creators to verify their Owndale email address before submitting.
+  - **Prices (USD cents, whole dollars only):** `0` (Free) or any whole-dollar amount from **`500` ($5 USD) to `99900` ($999 USD)** self-serve (up to **`999900` / $9,999 USD** for high-ticket approved creators; optional `"currency": "USD"` defaults to USD). Listings above **$149 USD** require either a live demo URL or a demo video. Active published apps are unlimited on Free and Pro. Monthly submission quotas: **10 app submissions/month on Free**, **50 app submissions/month on Pro ($29/mo Founding Rate)** — always run `npx owndale check --json` locally first so broken drafts never consume a submission, and remind first-time creators to verify their Owndale email address before submitting.
   - **Net Payout Preview (always show before locking a paid price):** Buyers pay exact listed price (zero checkout surcharges). All fees include Stripe processing: **10% + $0.30** Direct Link (Free), **5% + $0.30** Direct Link (Pro — breakeven at $580/mo direct), and **20%** flat on Marketplace & AI-agent discovery.
   - **Buyer Copy & Naming:** Crisp 2–4 word `name` (**<= 32 chars**); plain, outcome-focused `tagline` (<= 110 chars), `description`, and `README.md` (put technical architecture in `CUSTOMIZE.md` / `SETUP_WITH_AI.md`). Always capitalize the brand as `Owndale` (lowercase `owndale` for URLs/CLI).
   - **Open-Source Attribution:** For third-party permissive OSS (MIT/Apache-2.0/BSD/ISC), set `priceCents: 0`, keep `LICENSE` verbatim, set `upstreamRepoUrl`, and credit the original author.
@@ -62,6 +62,7 @@ Ensure the release folder contains:
       "tier": "tier1_web",
       "subtype": "local_web",
       "category": "productivity",
+      "currency": "USD",
       "priceCents": 0,
       "license": "MIT",
       "entryPoint": "index.html",

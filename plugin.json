@@ -1,14 +1,35 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "owndale",
+  "displayName": "Owndale",
   "version": "0.5.0",
   "description": "Buy and sell verified personal software securely on Owndale — includes interactive Trust Card MCP Apps, OAuth creator tools, and all 6 official Owndale Agent Skills.",
+  "logo": "./assets/logo.svg",
+  "suggestedPrompts": [
+    "Search Owndale for a verified one-time-purchase productivity app and inspect its Trust Card",
+    "Scan my approved project folder for apps worth selling on Owndale",
+    "Prepare, demo, security-check, and publish this app to Owndale"
+  ],
+  "category": [
+    "Developer Tools",
+    "Productivity"
+  ],
   "author": {
     "name": "Owndale",
+    "email": "support@owndale.com",
     "url": "https://owndale.com"
   },
   "homepage": "https://owndale.com",
+  "repository": "https://github.com/owndale/skills",
   "license": "MIT",
+  "keywords": [
+    "owndale",
+    "marketplace",
+    "mcp",
+    "software",
+    "agent-blueprints",
+    "publish"
+  ],
   "skills": "./skills",
-  "mcpConfig": "./mcp_config.json",
-  "logo": "./assets/logo.svg"
+  "mcpConfig": "./mcp_config.json"
 }

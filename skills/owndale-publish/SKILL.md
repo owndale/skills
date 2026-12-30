@@ -2,8 +2,8 @@
 name: owndale-publish
 description: Build a new commercial product, prepare an existing project for sale, or publish and update a verified release on Owndale (owndale.com). Use whenever a creator wants to build, inspect, package, design an icon or demo for, security-check, publish, or update an app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on Owndale.
 metadata:
-  version: "0.4.13"
-  updated: "2026-12-28"
+  version: "0.4.14"
+  updated: "2026-12-30"
 ---
 
 # Owndale Publish Skill (`owndale-publish`)
@@ -98,8 +98,8 @@ Follow **`owndale-demo`** (`https://owndale.com/skills/owndale-demo/SKILL.md`) f
 3. **Present Standardized Pre-Submission Checklist for Explicit Approval:** Show product name/copy/permissions/costs, exact price & net payout preview (Direct Free, Direct Pro, Marketplace), docs status (`README.md`, `CUSTOMIZE.md`, `INSTALL.md` / `SETUP_WITH_AI.md`), media asset checklist (flagging any missing asset), functional test + `owndale check --json` result, and file count/ZIP size. **Wait for explicit approval before publishing.**
 
 ## Step 5 — Connect, Publish & Safe Verification Recovery
-1. **Connect account (no secrets in chat):** Run `npx owndale connect --wait --json` (browser-approved pairing; stays paired 30 days locally) or use an existing `OWNDALE_TOKEN` / OAuth-connected Remote MCP (`https://owndale.com/mcp/creator`). Never ask the creator to paste tokens or passwords into chat.
-2. **Publish:** Run `npx owndale publish` (or `npx owndale publish --no-wait --json` followed by `npx owndale status <slug> --wait --json` in environments with short shell timeouts).
+1. **Check CLI readiness up front (no secrets in chat):** Run `npx owndale doctor --json` early (or before submitting) to confirm CLI auth is active. If not connected, run `npx owndale connect --wait --json` (browser-approved pairing; stays paired 30 days locally) or use an existing `OWNDALE_TOKEN`. Note that signing in to the Remote MCP plugin (`https://owndale.com/mcp/creator`) is separate from local CLI ZIP upload pairing. Never ask the creator to paste tokens or passwords into chat.
+2. **Publish:** Run `npx owndale publish` from the release directory, or `npx owndale publish --zip <approved-archive.zip>` to upload an exact creator-approved ZIP without re-archiving (add `--no-wait --json` followed by `npx owndale status <slug> --wait --json` in environments with short shell timeouts).
    - If Stage 2 reports failures, inspect `npx owndale status <slug> --json` (or Remote MCP `get_submission_status`), distinguish confirmed security issues from advisories or infra errors, and explain proposed fixes clearly. **Always request renewed creator approval before resubmitting** whenever you modify app behavior, security-sensitive code, package structure, lockfiles/dependencies, removed/added files, or start scripts. Repeat functional verification on the **exact final release package** before resubmitting. If verification fails twice for the exact same reason, stop and report to the creator.
    - If direct upload is unavailable (offline chat), deliver the complete release `.zip` and direct the creator to `https://owndale.com/publish`.
    - **100/100 vs. Warnings:** Clean releases (0 errors, 0 warnings) auto-publish live immediately; releases with non-blocking advisories pause in **Ready to publish** in Creator Hub.

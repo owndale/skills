@@ -2,7 +2,7 @@
 name: owndale-publish
 description: Build a new commercial product, prepare an existing project for sale, or publish and update a verified release on Owndale (owndale.com). Use whenever a creator wants to build, inspect, package, design an icon or demo for, security-check, publish, or update an app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on Owndale.
 metadata:
-  version: "0.4.15"
+  version: "0.4.16"
   updated: "2026-12-30"
 ---
 
@@ -107,4 +107,4 @@ Follow **`owndale-demo`** (`https://owndale.com/skills/owndale-demo/SKILL.md`) f
 
 ## Step 6 — Hand Off to Launch (Always Include in Your Final Live Reply)
 - In your live-confirmation reply, always include the live product URL (`https://owndale.com/apps/<slug>`), Direct Storefront Link (`https://owndale.com/@<handle>`), and Direct Link (`?ref=r_...`, lower all-in fee: `10% + $0.30` Free / `5% + $0.30` Pro).
-- Explicitly offer to help promote the launch using **`owndale-launch`** (`https://owndale.com/skills/owndale-launch/SKILL.md`, Remote MCP `get_launch_kit`, or `npx owndale launch-kit <slug> --json`) — including ready-to-send **newsletter/community emails**, X/Twitter posts, LinkedIn posts, and Reddit/community announcements.
+- Explicitly offer to help promote the launch using **`owndale-launch`** (`https://owndale.com/skills/owndale-launch/SKILL.md`, Remote MCP `get_launch_kit`, or `npx owndale launch-kit <slug> --json`) — including ready-to-send **Discord/Slack showcase posts**, **newsletter/community emails**, X/Twitter posts, LinkedIn posts, and Reddit/community announcements.

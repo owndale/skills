@@ -2,7 +2,7 @@
 name: owndale-publish
 description: Build a new commercial product, prepare an existing project for sale, or publish and update a verified release on Owndale (owndale.com). Use whenever a creator wants to build, inspect, package, design an icon or demo for, security-check, publish, or update an app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on Owndale.
 metadata:
-  version: "0.4.14"
+  version: "0.4.15"
   updated: "2026-12-30"
 ---
 
@@ -100,11 +100,11 @@ Follow **`owndale-demo`** (`https://owndale.com/skills/owndale-demo/SKILL.md`) f
 ## Step 5 — Connect, Publish & Safe Verification Recovery
 1. **Check CLI readiness up front (no secrets in chat):** Run `npx owndale doctor --json` early (or before submitting) to confirm CLI auth is active. If not connected, run `npx owndale connect --wait --json` (browser-approved pairing; stays paired 30 days locally) or use an existing `OWNDALE_TOKEN`. Note that signing in to the Remote MCP plugin (`https://owndale.com/mcp/creator`) is separate from local CLI ZIP upload pairing. Never ask the creator to paste tokens or passwords into chat.
 2. **Publish:** Run `npx owndale publish` from the release directory, or `npx owndale publish --zip <approved-archive.zip>` to upload an exact creator-approved ZIP without re-archiving (add `--no-wait --json` followed by `npx owndale status <slug> --wait --json` in environments with short shell timeouts).
-   - If Stage 2 reports failures, inspect `npx owndale status <slug> --json` (or Remote MCP `get_submission_status`), distinguish confirmed security issues from advisories or infra errors, and explain proposed fixes clearly. **Always request renewed creator approval before resubmitting** whenever you modify app behavior, security-sensitive code, package structure, lockfiles/dependencies, removed/added files, or start scripts. Repeat functional verification on the **exact final release package** before resubmitting. If verification fails twice for the exact same reason, stop and report to the creator.
+   - If Stage 2 reports failures, inspect `npx owndale status <slug> --json` (or Remote MCP `get_submission_status`), distinguish confirmed security issues from advisories or infra errors, and explain proposed fixes clearly. Before removing any flagged file from a release, check for scripts or code referencing it so no dangling references remain. **Always request renewed creator approval before resubmitting** whenever you modify app behavior, security-sensitive code, package structure, lockfiles/dependencies, removed/added files, or start scripts. Repeat functional verification on the **exact final release package** before resubmitting. If verification fails twice for the exact same reason, stop and report to the creator.
    - If direct upload is unavailable (offline chat), deliver the complete release `.zip` and direct the creator to `https://owndale.com/publish`.
    - **100/100 vs. Warnings:** Clean releases (0 errors, 0 warnings) auto-publish live immediately; releases with non-blocking advisories pause in **Ready to publish** in Creator Hub.
 3. **Confirm status & report full history:** Confirm live status via `npx owndale status <slug> --json` before announcing publication, and disclose any failed attempts, exact corrections made, and tests re-run on the final package.
 
-## Step 6 — Hand Off to Launch
-- Share the live product URL (`https://owndale.com/apps/<slug>`), Direct Storefront Link (`https://owndale.com/@<handle>`), and Direct Link (`?ref=r_...`, lower all-in fee: `10% + $0.30` Free / `5% + $0.30` Pro).
-- Offer to switch to **`owndale-launch`** (`https://owndale.com/skills/owndale-launch/SKILL.md`) to draft launch posts and a rollout plan.
+## Step 6 — Hand Off to Launch (Always Include in Your Final Live Reply)
+- In your live-confirmation reply, always include the live product URL (`https://owndale.com/apps/<slug>`), Direct Storefront Link (`https://owndale.com/@<handle>`), and Direct Link (`?ref=r_...`, lower all-in fee: `10% + $0.30` Free / `5% + $0.30` Pro).
+- Explicitly offer to help promote the launch using **`owndale-launch`** (`https://owndale.com/skills/owndale-launch/SKILL.md`, Remote MCP `get_launch_kit`, or `npx owndale launch-kit <slug> --json`) — including ready-to-send **newsletter/community emails**, X/Twitter posts, LinkedIn posts, and Reddit/community announcements.

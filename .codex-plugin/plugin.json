@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "owndale",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Discover verified one-time-purchase personal software, AI agent blueprints, and MCP tools on Owndale—or manage and publish your own.",
   "author": {
     "name": "Owndale",

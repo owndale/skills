@@ -1,7 +1,7 @@
 {
   "name": "owndale",
   "version": "0.5.1",
-  "description": "Discover verified one-time-purchase personal software, AI agent blueprints, and MCP tools on Owndale—or prepare, demo, security-check, and publish your own.",
+  "description": "Discover verified one-time-purchase personal apps, business calculators, n8n/Make workflows, AI agent blueprints, and MCP tools on Owndale (zero subscriptions)—or prepare, demo, security-check, and sell your own.",
   "author": {
     "name": "Owndale",
     "url": "https://owndale.com",
@@ -14,8 +14,15 @@
     "owndale",
     "marketplace",
     "mcp",
-    "software",
+    "one-time-purchase",
+    "no-subscription",
+    "workflows",
+    "automations",
+    "n8n",
     "agent-blueprints",
+    "business-tools",
+    "calculators",
+    "verified-software",
     "publish"
   ],
   "skills": "./skills",

@@ -1,7 +1,7 @@
 {
   "name": "owndale",
   "version": "0.5.1",
-  "description": "Discover verified one-time software on Owndale and prepare, security-check, demo, and publish your own apps and AI agent blueprints.",
+  "description": "Discover verified one-time apps, n8n/Make automation workflows, and AI agent blueprints on Owndale—or prepare, demo, security-check, and sell your own.",
   "mcpServers": {
     "owndale": {
       "httpUrl": "https://owndale.com/mcp"

@@ -3,16 +3,17 @@
   "name": "owndale",
   "displayName": "Owndale",
   "version": "0.5.1",
-  "description": "Buy and sell verified personal software securely on Owndale — includes interactive Trust Card MCP Apps, OAuth creator tools, and all 6 official Owndale Agent Skills.",
+  "description": "Buy and sell verified one-time personal software, automation workflows, calculators, and AI agent blueprints securely on Owndale — includes interactive Trust Cards, OAuth creator tools, and all 6 official Agent Skills.",
   "logo": "./assets/logo.svg",
   "suggestedPrompts": [
-    "Search Owndale for a verified one-time-purchase productivity app and inspect its Trust Card",
-    "Scan my approved project folder for apps worth selling on Owndale",
-    "Prepare, demo, security-check, and publish this app to Owndale"
+    "Search Owndale for a verified one-time-purchase alternative to a monthly SaaS tool and inspect its Trust Card",
+    "Scan my approved local folder for tools, workflows, or calculators worth selling on Owndale",
+    "Prepare, demo, security-check, and publish my app or n8n workflow to Owndale"
   ],
   "category": [
-    "Developer Tools",
-    "Productivity"
+    "Productivity",
+    "Business",
+    "Developer Tools"
   ],
   "author": {
     "name": "Owndale",
@@ -26,8 +27,15 @@
     "owndale",
     "marketplace",
     "mcp",
-    "software",
+    "one-time-purchase",
+    "no-subscription",
+    "workflows",
+    "automations",
+    "n8n",
     "agent-blueprints",
+    "business-tools",
+    "calculators",
+    "verified-software",
     "publish"
   ],
   "skills": "./skills",

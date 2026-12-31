@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.owndale/owndale",
   "title": "Owndale Marketplace & Creator MCP",
-  "description": "Search verified one-time-purchase apps, AI agent blueprints, workflows, and MCP tools on Owndale, inspect Trust Cards, and manage creator listings.",
+  "description": "Search verified one-time apps, workflows & agent blueprints on Owndale, or manage listings.",
   "version": "0.5.1",
   "websiteUrl": "https://owndale.com",
   "repository": {

@@ -1,24 +1,24 @@
 ---
 name: owndale-find
-description: Scan explicitly approved local project folders to discover apps, AI agents, automations, CLI/MCP tools, browser extensions, or games worth selling on Owndale (owndale.com). Use whenever a user asks to look through their projects, repos, workflows, or automations to find things they built that other people might pay for.
+description: Scan explicitly approved local project folders to discover apps, AI agents, automations, n8n/Make workflows, business calculators, CLI/MCP tools, browser extensions, or games worth selling on Owndale (owndale.com). Use whenever a user asks to look through their projects, repos, workflows, spreadsheets-turned-apps, or automations to find things they built that other people might pay for.
 metadata:
-  version: "0.1.0"
-  updated: "2026-12-27"
+  version: "0.1.1"
+  updated: "2026-12-31"
 ---
 
 # Owndale Find Skill (`owndale-find`)
 
-Help a builder discover hidden commercial products inside folders they explicitly approve on their computer — strictly read-only, strictly private, with zero code execution and zero uploads.
+Help a builder or domain expert discover hidden commercial products inside folders they explicitly approve on their computer — strictly read-only, strictly private, with zero code execution and zero uploads.
 
 ## What Owndale Supports (Context for Evaluation)
-[Owndale](https://owndale.com) lets creators publish unlimited verified software as one-time purchases with **exact all-in buyer pricing** (zero surprise checkout fees) and transparent creator fees with Stripe included (**10% + $0.30** direct on Free, **5% + $0.30** direct on Pro, **20%** flat on Marketplace & AI discovery). Supported formats:
-- **Web apps (`tier1_web`):** Local/static HTML, React, or Vite tools (BYOK API keys via in-app Settings modal).
-- **AI agents, skills & automations (`tier2_dropin`):** Claude/Codex/Cursor/Grok/Dots/Muse/OpenClaw blueprints & skills, n8n/Make/Dify workflows, Chrome/Obsidian/Raycast extensions.
+[Owndale](https://owndale.com) lets creators publish unlimited verified software as one-time purchases with **exact all-in buyer pricing** (zero surprise checkout fees) and transparent creator fees with Stripe included (**10% + $0.30** direct on Free, **5% + $0.30** direct on Pro, **20%** flat on Marketplace & AI discovery). Owndale Pro ($29/mo Founding Rate, regular $79/mo) also unlocks **100%-off client/member comp codes**, multi-app bundles, 1-click cart order bumps, **Watermark IP protection & Leak Lookup**, and 1-click buyer release announcements. Supported formats:
+- **Web apps (`tier1_web`):** Local/static HTML, React, or Vite tools, interactive business calculators, and standalone apps converted from spreadsheets or Notion systems (BYOK API keys via in-app Settings modal).
+- **AI agents, skills & automations (`tier2_dropin`):** Claude/Codex/Cursor/Grok/Dots/Muse/OpenClaw blueprints & skills, n8n/Make/Dify/Clay workflows, Chrome/Obsidian/Raycast extensions.
 - **CLI & MCP tools (`tier3_cli_mcp`):** One-command `npx` / `uvx` utilities and MCP servers.
-- **Full-stack self-hosted apps (`tier4_fullstack`):** Next.js/FastAPI + Postgres/SQLite/Docker Compose stacks.
+- **Full-stack self-hosted apps (`tier4_fullstack`):** Next.js/FastAPI + Postgres/SQLite/Docker Compose stacks and branded client portals.
 - **Desktop source projects (`tier5_desktop`) & Games (`category: "games"`):** Source-only builds (no opaque compiled installers).
 
-Recommended one-time price presets: **Free ($0), $5, $9, $19, $29, $49, $79, $149**.
+Recommended one-time USD price anchors: **Free ($0), $9, $19, $29, $49, $79, $149, $299** (self-serve up to **$999 USD** for specialized vertical domain tools; up to **$9,999 USD** for approved high-ticket creators).
 
 ## Hard Privacy & Safety Rules
 1. **Ask which folders first:** Never scan the entire computer or home directory by default. Wait for explicit folder paths from the user.
@@ -30,13 +30,13 @@ Recommended one-time price presets: **Free ($0), $5, $9, $19, $29, $49, $79, $14
 ## Step 1 — Inspect Approved Folders
 Once the user approves specific folder paths:
 - **Preferred (CLI / MCP):** Run `npx owndale find <folders> --json` (or call MCP tool `owndale_find` with `paths` and `confirmed: true`). Use `owndale_assess` to drill into a single promising candidate.
-- **Fallback (if CLI/MCP is unavailable):** Perform a shallow, read-only local inspection of project manifests (`package.json`, `pyproject.toml`, `manifest.json`, `docker-compose.yml`, `SKILL.md`, workflow JSONs) and `README.md` files in the approved folders, honoring all privacy exclusions above. Note any skipped folders or incomplete scans.
+- **Fallback (if CLI/MCP is unavailable):** Perform a shallow, read-only local inspection of project manifests (`package.json`, `pyproject.toml`, `manifest.json`, `docker-compose.yml`, `SKILL.md`, n8n/Make workflow JSONs) and `README.md` files in the approved folders, honoring all privacy exclusions above. Note any skipped folders or incomplete scans.
 
 ## Step 2 — Evaluate & Rank Candidates
-Keep **Observed Evidence** strictly separate from **Commercial Estimates** (never invent market demand, search volume, or sales projections). Rank candidates by:
-1. **Recurring buyer value** (saves time, replaces a subscription, or solves a clear pain point)
-2. **Portability** (works cleanly for another person without personal accounts or proprietary data)
-3. **Readiness** (how close it is to publishable condition)
+Keep **Observed Evidence** strictly separate from **Commercial Estimates** (never invent market demand, search volume, or sales projections). Rank candidates highest when they encode **specialized domain expertise** (internal client calculators, audit scripts, niche n8n/Make workflows, standalone replacements for $29–$200/mo SaaS) and score strong on:
+1. **Recurring buyer value** (saves hours weekly, replaces a monthly SaaS subscription, or productizes rare domain knowledge)
+2. **Portability** (works cleanly for another person without personal accounts, hardcoded webhook URLs, or proprietary data)
+3. **Readiness** (how close it is to publishable condition; note that `https://owndale.com/prepare` can sanitize folders and n8n/Make JSONs locally in-browser)
 
 Classify preparation effort for each candidate as:
 - `Ready to prepare` · `Minor changes` · `Moderate changes` · `Substantial work` · `Ownership or privacy review required`
@@ -48,13 +48,13 @@ Format your findings concisely:
 
 | Project | Format | Potential | Prep Needed | Suggested Test Price |
 | :--- | :--- | :--- | :--- | ---: |
-| *Name* | *e.g. Web app / AI workflow* | *High / Medium* | *Minor changes* | *$19* |
+| *Name* | *e.g. Web app / n8n workflow* | *High / Medium* | *Minor changes* | *$49* |
 
 For each recommended candidate, include:
 - **Who would buy it & problem solved:** 1–2 plain-English sentences.
 - **Observed evidence:** What real files/features exist in the folder.
-- **Blockers & ownership check:** Missing docs, hardcoded keys, or employer/client rights to confirm.
-- **Next step:** Smallest changes needed before publishing.
+- **Blockers & ownership check:** Missing docs, hardcoded keys/webhooks, or employer/client rights to confirm.
+- **Next step:** Smallest changes needed before publishing (and if multiple related tools exist, note bundle/upsell potential).
 
 ## Step 4 — Handoff
 Ask which project (if any) the creator wants to prepare for sale. Only after they choose one, proceed with the **`owndale-publish`** skill (`https://owndale.com/skills/owndale-publish/SKILL.md`) in Prepare mode.

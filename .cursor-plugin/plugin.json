@@ -1,7 +1,7 @@
 {
   "name": "owndale",
   "version": "0.5.1",
-  "description": "Search verified one-time software on Owndale and build, demo, check, and publish personal apps & AI agent blueprints.",
+  "description": "Find verified one-time software, automation workflows, and AI agent blueprints on Owndale—or package, demo, security-check, and sell tools you built with AI.",
   "author": {
     "name": "Owndale",
     "url": "https://owndale.com"
@@ -9,6 +9,21 @@
   "homepage": "https://owndale.com",
   "repository": "https://github.com/owndale/skills",
   "license": "MIT",
+  "keywords": [
+    "owndale",
+    "marketplace",
+    "mcp",
+    "one-time-purchase",
+    "no-subscription",
+    "workflows",
+    "automations",
+    "n8n",
+    "agent-blueprints",
+    "business-tools",
+    "calculators",
+    "verified-software",
+    "publish"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"
 }

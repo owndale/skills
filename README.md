@@ -30,4 +30,11 @@ npx owndale skills install
 - Complete creator entry point: `https://owndale.com/skill.md`
 - Bundle Specification v1.0: `https://owndale.com/spec/v1.md`
 - Machine-readable catalog index: `https://owndale.com/llms.txt`
-- Discovery MCP Server: `https://owndale.com/mcp`
+- Discovery MCP Server (zero-auth): `https://owndale.com/mcp`
+- Creator & Account MCP Server (OAuth 2.1): `https://owndale.com/mcp/creator`
+
+## Privacy, Terms & Support
+
+- Privacy Policy: `https://owndale.com/privacy`
+- Terms of Service: `https://owndale.com/terms`
+- Support: [support@owndale.com](mailto:support@owndale.com)

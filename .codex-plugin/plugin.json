@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "owndale",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Discover verified personal apps, automation workflows, AI agent blueprints, and MCP tools on Owndale—inspect security Trust Cards or manage your creator listings and library.",
   "author": {
     "name": "Owndale",

@@ -3,7 +3,7 @@
   "name": "com.owndale/owndale",
   "title": "Owndale Marketplace & Creator MCP",
   "description": "Search verified one-time apps, workflows & agent blueprints on Owndale, or manage listings.",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "websiteUrl": "https://owndale.com",
   "repository": {
     "url": "https://github.com/owndale/skills",

@@ -1,6 +1,6 @@
 {
   "name": "owndale",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Discover verified one-time apps, n8n/Make automation workflows, and AI agent blueprints on Owndale—or prepare, demo, security-check, and sell your own.",
   "mcpServers": {
     "owndale": {

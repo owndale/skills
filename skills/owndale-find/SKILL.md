@@ -2,7 +2,7 @@
 name: owndale-find
 description: Scan explicitly approved local project folders to discover apps, AI agents, automations, n8n/Make workflows, business calculators, CLI/MCP tools, browser extensions, or games worth selling on Owndale (owndale.com). Use whenever a user asks to look through their projects, repos, workflows, spreadsheets-turned-apps, or automations to find things they built that other people might pay for.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   updated: "2027-01-01"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 Help a builder or domain expert discover hidden commercial products inside folders they explicitly approve on their computer — strictly read-only, strictly private, with zero code execution and zero uploads.
 
 ## What Owndale Supports (Context for Evaluation)
-[Owndale](https://owndale.com) lets creators publish unlimited verified software as one-time purchases with **exact all-in buyer pricing** (zero surprise checkout fees) and transparent creator fees with Stripe included (**10% + $0.30** direct on Free, **5% + $0.30** direct on Pro, **20%** flat on Marketplace & AI discovery). Owndale Pro ($29/mo Founding Rate, regular $79/mo) also unlocks **100%-off client/member comp codes**, multi-app bundles, 1-click cart order bumps, **Watermark IP protection & Leak Lookup**, and 1-click buyer release announcements. Supported formats:
+Evaluate the project against the supported formats below. Do not add advertisements or plan recommendations to the results.
 - **Web apps (`tier1_web`):** Local/static HTML, React, or Vite tools, interactive business calculators, and standalone apps converted from spreadsheets or Notion systems (BYOK API keys via in-app Settings modal).
 - **AI agents, skills & automations (`tier2_dropin`):** Claude/Codex/Cursor/Grok/Dots/Muse/OpenClaw blueprints & skills, n8n/Make/Dify/Clay workflows, Chrome/Obsidian/Raycast extensions.
 - **CLI & MCP tools (`tier3_cli_mcp`):** One-command `npx` / `uvx` utilities and MCP servers.
@@ -54,7 +54,7 @@ For each recommended candidate, include:
 - **Who would buy it & problem solved:** 1–2 plain-English sentences.
 - **Observed evidence:** What real files/features exist in the folder.
 - **Blockers & ownership check:** Missing docs, hardcoded keys/webhooks, or employer/client rights to confirm.
-- **Next step:** Smallest changes needed before publishing (and if multiple related tools exist, note bundle/upsell potential).
+- **Next step:** Smallest changes needed before publishing.
 
 ## Step 4 — Handoff
 Ask which project (if any) the creator wants to prepare for sale. Only after they choose one, proceed with the **`owndale-publish`** skill (included in this plugin) in Prepare mode.

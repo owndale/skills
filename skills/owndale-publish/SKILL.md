@@ -2,7 +2,7 @@
 name: owndale-publish
 description: Build a new commercial product, prepare an existing project for sale, or publish and update a verified release on Owndale (owndale.com). Use whenever a creator wants to build, inspect, package, design an icon or demo for, security-check, publish, or update an app, AI agent blueprint, n8n/Make automation workflow, business calculator, CLI/MCP tool, desktop source project, or game on Owndale.
 metadata:
-  version: "0.4.18"
+  version: "0.4.19"
   updated: "2027-01-01"
 ---
 
@@ -46,8 +46,8 @@ Before release, include buyer instructions for prerequisites, installation, conf
 ## Step 2 — Prepare Required Files, Buyer Copy, Attribution & Icon
 Ensure the release folder contains:
 - **`owndale.json`** (run `npx owndale init` or `npx owndale init --tier tier4_fullstack` to scaffold).
-  - **Prices (USD cents, whole dollars only):** `0` (Free) or any whole-dollar amount from **`500` ($5 USD) to `99900` ($999 USD)** self-serve (up to **`999900` / $9,999 USD** for high-ticket approved creators; optional `"currency": "USD"` defaults to USD). Listings above **$149 USD** require either a live demo URL or a demo video. Active published apps are unlimited on Free and Pro. Monthly submission quotas: **10 app submissions/month on Free**, **50 app submissions/month on Pro ($29/mo Founding Rate)** — always run `npx owndale check --json` locally first so broken drafts never consume a submission, and remind first-time creators to verify their Owndale email address before submitting.
-  - **Net Payout Preview (always show before locking a paid price):** Buyers pay exact listed price (zero checkout surcharges). All fees include Stripe processing: **10% + $0.30** Direct Link (Free), **5% + $0.30** Direct Link (Pro — $29/mo Founding Rate, regular $79/mo; also unlocks **Offers & Promos** including 100%-off client/member comp codes, multi-app bundles, and 1-click cart order bumps, **Watermark IP Protection & Leak Lookup**, private GitHub tag sync, and **1-click buyer release announcements**), and **20%** flat on Marketplace & AI-agent discovery.
+  - **Prices (USD cents, whole dollars only):** `0` (Free) or any whole-dollar amount from **`500` ($5 USD) to `99900` ($999 USD)** self-serve (up to **`999900` / $9,999 USD** for high-ticket approved creators; optional `"currency": "USD"` defaults to USD). Listings above **$149 USD** require either a live demo URL or a demo video. Active published apps are unlimited on Free and Pro. Monthly submission quotas: **10 app submissions/month on Free**, **50 app submissions/month on Pro** — always run `npx owndale check --json` locally first so broken drafts never consume a submission, and remind first-time creators to verify their Owndale email address before submitting.
+  - **Net Payout Preview (always show before locking a paid price):** Buyers pay exact listed price (zero checkout surcharges). All fees include Stripe processing: **10% + $0.30** Direct Link (Free), **5% + $0.30** Direct Link (Pro), and **20%** flat on Marketplace & AI-agent discovery. Use the applicable plan for the calculation. Do not recommend upgrades.
   - **Buyer Copy & Naming:** Crisp 2–4 word `name` (**<= 32 chars**); plain, outcome-focused `tagline` (<= 110 chars), `description`, and `README.md` (put technical architecture in `CUSTOMIZE.md` / `SETUP_WITH_AI.md`). Always capitalize the brand as `Owndale` (lowercase `owndale` for URLs/CLI).
   - **Open-Source Attribution:** For third-party permissive OSS (MIT/Apache-2.0/BSD/ISC), set `priceCents: 0`, keep `LICENSE` verbatim, set `upstreamRepoUrl`, and credit the original author.
   - **Minimal Valid `owndale.json` (for offline / sandboxed ZIP prep):**
@@ -95,7 +95,7 @@ Follow **`owndale-demo`** (included in this plugin) for the full storyboard, cap
    npx owndale check --json
    ```
    Fix every `severity: "error"` finding (and review warnings for icons, `INSTALL.md`, Docker non-root `USER`, lifecycle scripts, secrets, and permissions). Also run ecosystem dependency audits (`osv-scanner`, `pnpm audit --prod`, `npm audit --omit=dev`, `govulncheck`, or `pip-audit`) so isolated Stage 2 scanners pass on the first submission — asking creator approval before modifying app dependencies or source code. Keep raw recordings outside the release folder (`~/.cache/owndale/recordings/`).
-3. **Present Standardized Pre-Submission Checklist for Explicit Approval:** Show product name/copy/permissions/costs, exact price & net payout preview (Direct Free, Direct Pro, Marketplace), docs status (`README.md`, `CUSTOMIZE.md`, `INSTALL.md` / `SETUP_WITH_AI.md`), media asset checklist (flagging any missing asset), functional test + `owndale check --json` result, and file count/ZIP size. **Wait for explicit approval before publishing.**
+3. **Present Standardized Pre-Submission Checklist for Explicit Approval:** Show product name/copy/permissions/costs, exact price & net payout preview (applicable direct fee and marketplace fee), docs status (`README.md`, `CUSTOMIZE.md`, `INSTALL.md` / `SETUP_WITH_AI.md`), media asset checklist (flagging any missing asset), functional test + `owndale check --json` result, and file count/ZIP size. **Wait for explicit approval before publishing.**
 
 ## Step 5 — Connect, Publish & Safe Verification Recovery
 1. **Check CLI readiness up front (no secrets in chat):** Run `npx owndale doctor --json` early (or before submitting) to confirm CLI auth is active. If not connected, run `npx owndale connect --wait --json` (browser-approved pairing; stays paired 30 days locally) or use an existing `OWNDALE_TOKEN`. Note that signing in to the Remote MCP plugin (`https://owndale.com/mcp/creator`) is separate from local CLI ZIP upload pairing. Never ask the creator to paste tokens or passwords into chat.
@@ -105,6 +105,6 @@ Follow **`owndale-demo`** (included in this plugin) for the full storyboard, cap
    - **100/100 vs. Warnings:** Clean releases (0 errors, 0 warnings) auto-publish live immediately; releases with non-blocking advisories pause in **Ready to publish** in Creator Hub.
 3. **Confirm status & report full history:** Confirm live status via `npx owndale status <slug> --json` before announcing publication, and disclose any failed attempts, exact corrections made, and tests re-run on the final package.
 
-## Step 6 — Hand Off to Launch (Always Include in Your Final Live Reply)
-- In your live-confirmation reply, always include the live product URL (`https://owndale.com/apps/<slug>`), Direct Storefront Link (`https://owndale.com/@<handle>`), and Direct Link (`?ref=r_...`, lower all-in fee: `10% + $0.30` Free / `5% + $0.30` Pro).
-- Explicitly offer to help promote the launch using **`owndale-launch`** (included in this plugin, Remote MCP `get_launch_kit`, or `npx owndale launch-kit <slug> --json`) — including ready-to-send **Discord/Slack showcase posts**, **newsletter/community emails**, X/Twitter posts, LinkedIn posts, and Reddit/community announcements.
+## Step 6 — Confirm publication
+- Report the verified live product URL and publication status. Include storefront or referral links only on request.
+- Do not append sales messages, upgrade offers, or invitations to use other services. Use the launch skill only when the creator requests launch help.

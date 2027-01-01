@@ -2,6 +2,12 @@
 
 Skills for selling and buying verified, one-time-purchase software on [Owndale](https://owndale.com) — works with Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenClaw, and any agent that supports `SKILL.md`.
 
+## Commercial disclosure
+
+Owndale operates the marketplace and earns fees on paid sales. Results can include links to Owndale listings, checkout, and creator services. When you ask about creator features or calculate a payout, answers can mention the paid Owndale Pro plan and its fees. The skills do not add unsolicited upgrade offers.
+
+[Documentation](https://owndale.com/docs/spec) · [Privacy](https://owndale.com/privacy) · [Terms](https://owndale.com/terms) · [Support](https://owndale.com/report)
+
 ## Install all 6 skills
 
 ```bash

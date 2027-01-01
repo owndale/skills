@@ -33,8 +33,17 @@ npx owndale skills install
 - Discovery MCP Server (zero-auth): `https://owndale.com/mcp`
 - Creator & Account MCP Server (OAuth 2.1): `https://owndale.com/mcp/creator`
 
+## Data and network access
+
+This plugin bundles only declarative Markdown skills and two declared remote HTTP MCP servers (`https://owndale.com/mcp` and `https://owndale.com/mcp/creator`); it ships no executable scripts, hooks, or local servers.
+
+The public connector sends catalog searches to Owndale without storing personal data or raw search queries. The creator connector uses OAuth 2.1 to access authorized account information. Approved publishing operations can send listing details, media, and project files to Owndale through its API or CLI. Owndale can retain account and listing records for more than 30 days (see our Privacy Policy). Local project discovery (`owndale-find`) stays on your device.
+
+In local coding environments, optional CLI commands (`npx owndale ...`) run only with explicit user approval and can download packages from npm. Setup (`owndale-setup`) can contact package registries and services required by the selected project — review permissions and approve network access before installation. Launch drafts require separate user approval before distribution.
+
 ## Privacy, Terms & Support
 
-- Privacy Policy: `https://owndale.com/privacy`
-- Terms of Service: `https://owndale.com/terms`
-- Support: [support@owndale.com](mailto:support@owndale.com)
+- [Privacy Policy](https://owndale.com/privacy)
+- [Terms of Service](https://owndale.com/terms)
+- [Trust & Security](https://owndale.com/security)
+- Support: [support@owndale.com](mailto:support@owndale.com) ([Report or contact](https://owndale.com/report))

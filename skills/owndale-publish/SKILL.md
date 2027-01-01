@@ -2,19 +2,19 @@
 name: owndale-publish
 description: Build a new commercial product, prepare an existing project for sale, or publish and update a verified release on Owndale (owndale.com). Use whenever a creator wants to build, inspect, package, design an icon or demo for, security-check, publish, or update an app, AI agent blueprint, n8n/Make automation workflow, business calculator, CLI/MCP tool, desktop source project, or game on Owndale.
 metadata:
-  version: "0.4.17"
-  updated: "2026-12-31"
+  version: "0.4.18"
+  updated: "2027-01-01"
 ---
 
 # Owndale Publish Skill (`owndale-publish`)
 
 Help a creator **build**, **prepare**, **verify**, and **publish** a personal app, AI agent blueprint, automation workflow, CLI/MCP tool, desktop source project, or game on [Owndale](https://owndale.com) — where buyers pay exact all-in one-time prices and creators can publish unlimited verified apps on Free.
 
-Full manifest schema and demo specification reference: `https://owndale.com/spec/v1.md`.
+Full manifest schema and demo specification reference: MCP resource `owndale://spec/v1`.
 
 ## Step 0 — Check Your Capabilities & Pick the Right Mode
 Detect what your current environment can actually do (don't assume capabilities from an AI product name) so you never push technical commands onto a non-technical creator:
-- **Skill retrieval fallback:** If `https://owndale.com/skill.md` is blocked, fetch `https://github.com/owndale/skills` or run `npx owndale skills install` (or read `OWNDALE-PUBLISH.md` inside a `/prepare` ZIP).
+- Use only the skills installed with this plugin. If a required skill is missing, stop and tell the user which skill is missing.
 - **Direct CLI + Remote MCP + Network:** Prefer the **Owndale CLI** (`owndale` / `npx owndale`) for local repo work (`inspect` → `init` → `demo record/render` → `check --json` → `connect --wait --json` → `publish` → `status --wait --json`) and **Remote Creator MCP** (`https://owndale.com/mcp/creator`) or CLI (`owndale products --json`, `owndale edit`, `owndale launch-kit`, `owndale profile`) for account & listing ops.
 - **Request Available Permissions Before Falling Back:** In execution-capable coding assistants (**Claude Code, Cursor, OpenAI Codex, Google Antigravity, Replit, OpenClaw**), if a sandbox blocks outbound network access (npm/PyPI/GitHub/`owndale.com`) or shell commands on the first attempt, **request the needed network or execution permission through your native approval flow first** rather than stopping with an incomplete draft.
 - **Fail Fast & Two-Option Handoff in Genuinely Offline Sandboxes:** Before doing preparation work, check whether your current environment has (a) local file access, (b) shell/build access to install dependencies and run the app, and (c) outbound network access to package registries (npm/PyPI) and `owndale.com` (including after requesting available permissions). Only if you are in a genuinely restricted or offline chat sandbox without requestable network/shell execution (e.g., standard ChatGPT web, ChatGPT Desktop in non-Codex mode, Claude web chat, `gemini.google.com`, or Google AI Studio Playground), tell the creator **immediately in your first reply** what is limited and offer two clear options:
@@ -80,13 +80,13 @@ Ensure the release folder contains:
     ```
     *(Omit `upstreamRepoUrl` for original products; set `category: "games"` for games; set `permissions.network: "declared_apis_only"` + `allowedHosts` when calling APIs.)*
 - **`README.md`** (plain-English overview + quickstart), **`CUSTOMIZE.md`** (architecture map + 3 AI customization prompts), and **`SETUP_WITH_AI.md`** *(Tier 4 only)*.
-- **`INSTALL.md`** *(required for every product)* — Document installing directly from the **downloaded Owndale release files first** (list upstream registries/`npx` only as optional alternatives), include `> Using an AI agent? Follow the official Owndale setup skill: https://owndale.com/skills/owndale-setup/SKILL.md` near the top, and for unpacked Chrome extensions state clearly that **Developer mode must stay ON**.
+- **`INSTALL.md`** *(required for every product)* — Document installing directly from the **downloaded Owndale release files first** (list upstream registries/`npx` only as optional alternatives), include `> Using an AI agent? Use the installed owndale-setup skill if available.` near the top, and for unpacked Chrome extensions state clearly that **Developer mode must stay ON**.
 - **Product Icon (Required, Free & Pro):** Square PNG or WebP (1024×1024 recommended, 512–4096 px, <= 5 MB) at `demo/assets/icon.png` declared via `"icon"` in `owndale.json`. Reuse a suitable icon if one already exists; otherwise generate original full-bleed square artwork (no text, no baked-in rounded corners; check legibility at 32 pixels and 48 pixels). Optional style references: `/play/roamly.svg`, `/play/invoice.svg`, `/play/inbox.svg` — Do not copy the artwork. Show the icon to the creator for approval before publishing.
 
 ## Step 3 — Mandatory Local Demo Media & Visual Self-Inspection
 **Media preparation is a required stage of AI publishing — do NOT skip it just because optional fields pass schema validation.** Generate all applicable assets (`icon`, `media.cover`, 3–5 `media.screenshots`, 16:9 `media.video`, and native 9:16 `media.socialVideo`) locally on the creator's machine, and visually inspect every rendered asset before requesting creator approval. Surface the product's core differentiator with synthetic public data (e.g., play/score for an arcade game, entering expenses to update a budget chart, real terminal output for CLI/MCP, or for a new format infer the equivalent user task). If an asset genuinely cannot be produced (e.g., offline sandbox or non-visual tool), explain why clearly and obtain **explicit creator approval** before proceeding without it. Never fabricate mocked screenshots/videos when the app cannot actually run.
 
-Follow **`owndale-demo`** (`https://owndale.com/skills/owndale-demo/SKILL.md`) for the full storyboard, capture/render recipes (`npx owndale demo record --social --dark` → `npx owndale demo render --frame-screenshots`, VHS for CLI/MCP, custom Playwright/FFmpeg), evergreen/no-price rule, native portrait rule (never crop 16:9 to 9:16), and the **7-point visual self-inspection gate** on `cover.png`, every `screen-*.png`, and sampled frames from `demo.mp4` and `social.mp4`. For web apps, also verify responsive layout at 390×844, 768×1024, and 1440×900 and report actual results honestly (`Passed`, `Needs attention`, `Not tested`, or `Not applicable`).
+Follow **`owndale-demo`** (included in this plugin) for the full storyboard, capture/render recipes (`npx owndale demo record --social --dark` → `npx owndale demo render --frame-screenshots`, VHS for CLI/MCP, custom Playwright/FFmpeg), evergreen/no-price rule, native portrait rule (never crop 16:9 to 9:16), and the **7-point visual self-inspection gate** on `cover.png`, every `screen-*.png`, and sampled frames from `demo.mp4` and `social.mp4`. For web apps, also verify responsive layout at 390×844, 768×1024, and 1440×900 and report actual results honestly (`Passed`, `Needs attention`, `Not tested`, or `Not applicable`).
 
 ## Step 4 — Security, Claim-vs-Code Self-Check & Creator Approval
 1. **Claim-vs-Code Check:** Confirm every promised feature in `tagline`, `description`, and `README.md` actually works (no dead buttons, TODO stubs, or fake outputs).
@@ -107,4 +107,4 @@ Follow **`owndale-demo`** (`https://owndale.com/skills/owndale-demo/SKILL.md`) f
 
 ## Step 6 — Hand Off to Launch (Always Include in Your Final Live Reply)
 - In your live-confirmation reply, always include the live product URL (`https://owndale.com/apps/<slug>`), Direct Storefront Link (`https://owndale.com/@<handle>`), and Direct Link (`?ref=r_...`, lower all-in fee: `10% + $0.30` Free / `5% + $0.30` Pro).
-- Explicitly offer to help promote the launch using **`owndale-launch`** (`https://owndale.com/skills/owndale-launch/SKILL.md`, Remote MCP `get_launch_kit`, or `npx owndale launch-kit <slug> --json`) — including ready-to-send **Discord/Slack showcase posts**, **newsletter/community emails**, X/Twitter posts, LinkedIn posts, and Reddit/community announcements.
+- Explicitly offer to help promote the launch using **`owndale-launch`** (included in this plugin, Remote MCP `get_launch_kit`, or `npx owndale launch-kit <slug> --json`) — including ready-to-send **Discord/Slack showcase posts**, **newsletter/community emails**, X/Twitter posts, LinkedIn posts, and Reddit/community announcements.

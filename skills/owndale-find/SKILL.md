@@ -2,8 +2,8 @@
 name: owndale-find
 description: Scan explicitly approved local project folders to discover apps, AI agents, automations, n8n/Make workflows, business calculators, CLI/MCP tools, browser extensions, or games worth selling on Owndale (owndale.com). Use whenever a user asks to look through their projects, repos, workflows, spreadsheets-turned-apps, or automations to find things they built that other people might pay for.
 metadata:
-  version: "0.1.1"
-  updated: "2026-12-31"
+  version: "0.1.2"
+  updated: "2027-01-01"
 ---
 
 # Owndale Find Skill (`owndale-find`)
@@ -57,4 +57,4 @@ For each recommended candidate, include:
 - **Next step:** Smallest changes needed before publishing (and if multiple related tools exist, note bundle/upsell potential).
 
 ## Step 4 — Handoff
-Ask which project (if any) the creator wants to prepare for sale. Only after they choose one, proceed with the **`owndale-publish`** skill (`https://owndale.com/skills/owndale-publish/SKILL.md`) in Prepare mode.
+Ask which project (if any) the creator wants to prepare for sale. Only after they choose one, proceed with the **`owndale-publish`** skill (included in this plugin) in Prepare mode.

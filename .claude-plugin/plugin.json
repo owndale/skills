@@ -1,5 +1,6 @@
 {
   "name": "owndale",
+  "displayName": "Owndale",
   "version": "0.5.2",
   "description": "Discover verified one-time-purchase personal apps, business calculators, n8n/Make workflows, AI agent blueprints, and MCP tools on Owndale (zero subscriptions)—or prepare, demo, security-check, and sell your own.",
   "author": {
@@ -9,6 +10,10 @@
   },
   "homepage": "https://owndale.com",
   "repository": "https://github.com/owndale/skills",
+  "documentationUrl": "https://github.com/owndale/skills",
+  "privacyPolicyUrl": "https://owndale.com/privacy",
+  "termsOfServiceUrl": "https://owndale.com/terms",
+  "supportUrl": "https://owndale.com/report",
   "license": "MIT",
   "keywords": [
     "owndale",
